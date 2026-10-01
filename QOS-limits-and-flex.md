@@ -1,73 +1,93 @@
 # QOS limits and flex
 
-Many clusters cap how many CPUs one user or account may use at once (`MaxTRESPU`,
-`MaxTRESPA` on a QOS), so a few users cannot take the whole cluster. When the cluster is
-quiet, those caps leave CPUs idle while jobs wait. With `[limits] mode`, sjp can help
-those jobs in `enforce` mode.
+Many clusters limit how many CPUs one user or one account can use at the same time
+(`MaxTRESPU` and `MaxTRESPA` on a QOS). That's a sensible way to stop a few people from
+filling the whole cluster. The downside shows on quiet days: jobs sit in the queue,
+held back by the cap, while plenty of nodes stand idle.
 
-## When it acts
+sjp can help with that, if you want it to. Set `[limits] mode` in `sjp.toml`, and run
+`sjpd` in `enforce` mode.
 
-Only for pending jobs whose reason is exactly `QOSMaxCpuPerUserLimit` or
-`MaxCpuPerAccount`, and only when:
+## When sjp steps in
 
-- the job fits on one node's free CPUs and memory right now, and
-- at least `raise_above` (25%) of the cluster's placeable capacity is idle. Free CPUs on
-  nodes with too little free memory do not count.
+Only for jobs that are waiting purely because of a CPU cap, which Slurm shows as the
+pending reason `QOSMaxCpuPerUserLimit` or `MaxCpuPerAccount`. And only when:
 
-Jobs held by other limits (memory, number of jobs, group limits) are not helped.
+- the job would fit on one node's free CPUs and memory right now, and
+- at least a quarter of the cluster's placeable capacity is idle (`raise_above`). Free
+  CPUs on nodes that have run out of memory don't count towards that.
 
-## mode = "global"
+Jobs held back by other limits, such as memory, number of jobs or group limits, are left
+as they are.
 
-Raises both caps of the job's QOS, for everyone, to `ceiling` (2×) for `pulse_seconds`
-(60 s), then puts them back.
+## mode = "global": lift the caps briefly
 
-- It waits until the conditions held for `hysteresis` (5) checks in a row, about 75 s.
-- The pulse ends early if the idle share falls below `lower_below` (10%).
-- After a pulse, it waits `cooldown_seconds` (5 min) before the next one.
-- The caps are read from the QOS itself, just before each pulse. If you change the
-  caps by hand during a pulse, your values are kept.
-- While a pulse is on, the base caps are kept in `state_file`, so if `sjpd` dies
-  mid-pulse, the next start puts them back. `sjpd` also restores them when it stops.
+sjp doubles both caps of that QOS (`ceiling`), for everyone, for one minute
+(`pulse_seconds`), and then puts them back. That's usually long enough for Slurm to start
+the waiting jobs.
 
-## mode = "flex"
+A few safeguards keep this in check:
 
-Moves the held jobs to a QOS of your own (`flex_qos_name`, default `flex`), one by one,
-highest priority first, and only as many as fit in the free space now. Jobs moved
-earlier that have not started yet still count against that space.
+- it waits until the conditions above have held for about 75 seconds (`hysteresis`, 5
+  checks in a row) before lifting anything;
+- it puts the caps back early if the cluster fills up (`lower_below`, 10% idle);
+- after each pulse it waits 5 minutes (`cooldown_seconds`) before the next one;
+- it reads the caps from the QOS itself, just before each pulse, so if you change them,
+  sjp follows. Changes you make during a pulse are kept;
+- while a pulse is on, it writes the normal caps to `state_file`, so if `sjpd` crashes
+  in the middle, it puts them back when it starts again. It also puts them back when it
+  stops.
 
-- A moved job that has not started within `flex_revert_after` (60 s) goes back to its
-  own QOS. After a restart, `sjpd` moves back every job still pending in the flex QOS.
-- A job is not moved again for `cooldown_seconds`.
-- The job's own QOS is kept in its `AdminComment` (`;flex=normal`).
-- Not for arrays, GPU jobs, pinned jobs or multi-node jobs.
+## mode = "flex": move jobs to a separate QOS
+
+Instead of changing anyone's caps, sjp moves the waiting jobs to a QOS of your own (the
+`flex` QOS, or whatever you set as `flex_qos_name`). It moves them one at a time,
+highest priority first, and only as many as fit in the free space right now. Jobs it
+moved a moment ago that haven't started yet still count, so it never moves more than
+can actually start.
+
+- A moved job that hasn't started within a minute (`flex_revert_after`) is moved back
+  to its own QOS. If `sjpd` restarts, it moves back every job still waiting in the flex
+  QOS.
+- A job that was moved isn't moved again for 5 minutes (`cooldown_seconds`).
+- The job's own QOS is written in its `AdminComment` (`;flex=normal`), so sjp, and you,
+  always know where it came from.
+- Arrays, GPU jobs, pinned jobs and multi-node jobs aren't moved.
 
 ### Setting up the flex QOS
 
+You create the flex QOS yourself, with the caps you're happy to allow on top of the
+normal ones. For example:
+
 ```sh
 sacctmgr add qos flex
-sacctmgr modify qos flex set MaxTRESPU=cpu=864 MaxTRESPA=cpu=1760   # the extra you allow
-sacctmgr -i modify account root set qos+=flex                       # allow it for everyone
+sacctmgr modify qos flex set MaxTRESPU=cpu=864 MaxTRESPA=cpu=1760
+sacctmgr -i modify account root set qos+=flex     # let everyone use it
 ```
 
-Adding the QOS to `root` passes it down to the accounts and users below. Check with
-`sacctmgr show assoc format=account,user,qos`. Before moving a job, `sjpd` checks that
-its user may use the flex QOS under the job's account; if not, the job stays where it is
-and the log says so once per user, with the command to fix it. `sjpd` never changes
-associations itself. At startup it warns if the flex QOS does not exist.
+Adding it to the `root` account passes it down to every account and user below it. You
+can check that it worked with `sacctmgr show assoc format=account,user,qos`.
 
-A job in the flex QOS counts against the flex QOS's caps, not its own QOS's, so the
-flex caps are what a user can use on top of the normal ones. Give the flex QOS the same
-priority and usage factor as the normal QOS if fair-share should not change.
+Before moving a job, sjp checks that its user is allowed to use the flex QOS. If not, it
+leaves the job where it is, and writes a line to its log, once per user, with the
+command that would allow it. sjp never changes users or accounts itself. When `sjpd`
+starts, it also warns you if the flex QOS doesn't exist.
 
-## Jobs keep running
+Because a job in the flex QOS counts against the flex QOS's caps rather than its own,
+the flex caps are effectively what you allow on top of the normal ones. If fair-share
+shouldn't change, give the flex QOS the same priority and usage factor as your normal
+QOS.
 
-In both modes, a job started over the cap runs until it ends. A user can stay above the
-cap for as long as those jobs run; with long time limits, that can be days.
+## Jobs started over the cap keep running
 
-To make the extra use truly temporary, make the flex QOS preemptible:
+This is worth knowing in both modes: a job that started thanks to sjp runs until it
+finishes. So a user can stay above their cap for as long as those jobs run, and with
+long time limits that can be days.
+
+If you want the extra use to be truly temporary, you can make the flex QOS preemptible:
 
 ```
-# slurm.conf
+# in slurm.conf
 PreemptType=preempt/qos
 PreemptMode=REQUEUE
 ```
@@ -76,5 +96,5 @@ PreemptMode=REQUEUE
 sacctmgr modify qos normal set preempt=flex
 ```
 
-Flex jobs then use idle nodes, and are requeued when jobs in the normal QOS need the
-room. Users' jobs must cope with being requeued.
+Flex jobs then happily use idle nodes, but are requeued as soon as jobs in the normal QOS
+need the room. That only suits clusters where users' jobs can cope with being restarted.

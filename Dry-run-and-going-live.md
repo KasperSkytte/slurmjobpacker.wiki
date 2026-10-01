@@ -1,50 +1,58 @@
 # Dry run and going live
 
-## Dry run
+## Trying it out first
 
-As your own user, with no config and no root:
+You can see what sjp would do on your cluster before it changes anything. Run this as
+your own user; it needs no root and no config file:
 
 ```sh
 cd /opt/slurmjobpacker
 python3 -m sjp.daemon --dry-run --state-dir ~/sjp-dry
-tail -f ~/sjp-dry/sjp.log
+tail -f ~/sjp-dry/sjp.log          # in another terminal
 ```
 
-For each new job, the log shows where Slurm put it, where sjp would have, whether it
-would have pinned a node, and why. Changes it would make (pin releases, widening, QOS
-limits) are logged with their command and reason, and not run.
+For every new job, the log shows where Slurm put it, where sjp would have put it,
+whether it would have pinned a node, and why. Any change it would make, like releasing
+a pin, widening a job or lifting a QOS cap, is logged with the exact command and the
+reason, but never run.
 
-A dry run cannot change anything:
+You can trust a dry run not to touch anything, for three separate reasons:
 
-- `--dry-run` forces `mode = "observe"`;
-- outside `enforce`, `sjpd` refuses to start any command except `scontrol show`,
-  `squeue`, `sacctmgr -nP show` and `sacct`, whatever account it runs under;
-- the table goes to `policy.dryrun.lua`, not `policy.lua`, so the plugin never reads it.
+- `--dry-run` always runs in `observe` mode, whatever the config says;
+- outside `enforce` mode, `sjpd` refuses to run any command other than `scontrol show`,
+  `squeue`, `sacctmgr -nP show` and `sacct`, even under an admin account;
+- the placement table goes to `policy.dryrun.lua` instead of `policy.lua`, so the
+  plugin never sees it.
 
-Summarise a longer run with `python3 -m sjp.report ~/sjp-dry/decisions.jsonl --summary`.
+After a day or so, `python3 -m sjp.report ~/sjp-dry/decisions.jsonl --summary` gives a
+good overview.
 
-## Going live
+## Switching it on, step by step
 
-1. **Run the service in `observe`** (`/etc/sjp/sjp.toml`, `mode = "observe"`). It writes
-   no table, so `sjp.place()` returns `false, "no table"` and your rules apply.
-2. **Add `sjp.place()` to your `job_submit.lua`** (see [[Using sjp in job_submit|Using sjp in job submit]]),
-   check that `slurm.conf` has `JobSubmitPlugins=lua`, and run `scontrol reconfigure`.
-   Nothing changes yet.
-3. **Switch to `advise`** and restart `sjpd`. sjp now chooses partitions. Watch the
-   `slurmctld` log and `AdminComment` of new jobs.
-4. **Switch to `enforce`** and restart `sjpd`. sjp also pins nodes, releases pins that do
-   not start, widens long waits, and, if `[limits] mode` is set, acts on QOS caps.
+1. **Run the service in `observe` mode** (`mode = "observe"` in `/etc/sjp/sjp.toml`).
+   It doesn't write a table yet, so `sjp.place()` returns `false, "no table"` and your
+   own rules keep placing jobs.
+2. **Add `sjp.place()` to your `job_submit.lua`** (see
+   [[Using sjp in job_submit|Using sjp in job submit]]), make sure `slurm.conf` has
+   `JobSubmitPlugins=lua`, and run `scontrol reconfigure`. Still nothing changes.
+3. **Switch to `advise`** and restart `sjpd`. sjp now chooses partitions for new jobs.
+   Keep an eye on the `slurmctld` log and on new jobs' `AdminComment`.
+4. **Switch to `enforce`** and restart `sjpd`. sjp now also pins nodes, releases pins
+   that don't start, widens jobs that wait too long, and, if you've set `[limits] mode`,
+   helps jobs held by a CPU cap.
 
 ## Backing out
 
-- **At once:** `touch /etc/sjp/disable`. From the next submission `sjp.place()` returns
-  `false` and only your rules apply. `sjpd` keeps running and still releases its pins.
-- **Stop changing things:** set `mode = "observe"` and restart `sjpd`. Within seconds,
-  the plugin finds the node data stale and returns `false`. `sjpd` puts raised QOS caps
-  back to base when it stops.
-- **Entirely:** remove the `sjp.place()` call from `job_submit.lua`.
+- **Right away:** `touch /etc/sjp/disable`. From the next submission, `sjp.place()`
+  returns `false` and only your own rules apply. `sjpd` keeps running in the background
+  and still tidies up its pins.
+- **Calmly:** set `mode = "observe"` and restart `sjpd`. Within seconds the plugin sees
+  that its information is no longer being updated and stops placing jobs. When `sjpd`
+  stops, it also puts any lifted QOS caps back.
+- **Completely:** remove the `sjp.place()` call from your `job_submit.lua`.
 
-Pins on jobs still pending stay until released. To release them by hand:
+Pins on jobs that are still waiting stay until they're released. If you've turned sjp
+off and want to release them yourself:
 
 ```sh
 for j in $(squeue -h -t PD -o %i); do

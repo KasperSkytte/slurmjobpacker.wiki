@@ -1,28 +1,32 @@
 # slurmjobpacker
 
-slurmjobpacker (sjp) places batch jobs on Slurm clusters whose nodes are shared by many
-jobs at once. It matches the memory per CPU each job asks for to the free CPUs and
-memory on the nodes, so that nodes run out of CPUs and memory together instead of
-leaving one of them idle.
+Welcome! slurmjobpacker (sjp for short) helps Slurm clusters where many jobs share the
+same nodes. Every job asks for some number of CPUs and some amount of memory, and every
+node has a certain amount of each. If a node fills up with jobs that need lots of memory
+per CPU, its memory runs out while CPUs sit idle, and the other way around. sjp tries to
+avoid that by sending each job to where its mix of CPUs and memory fits best.
 
-It has two parts:
+It does this in two parts:
 
-- **`sjpd`**, a daemon on one controller. It reads the cluster every second and keeps a
-  small placement table in `/run/sjp`.
-- **`sjp.lua`**, a Lua module your `job_submit.lua` calls. `sjp.place()` sets a batch
-  job's partitions, and its node if it can start at once, or returns `false` and a
-  reason so your own rules decide.
+- **`sjpd`** is a small daemon that runs on one of your controllers. Every second it
+  looks at how much CPU and memory is free on each node, and keeps a placement table up
+  to date in `/run/sjp`.
+- **`sjp.lua`** is a Lua module that your own `job_submit.lua` calls when a job is
+  submitted. Its `sjp.place()` function picks the job's partitions, and its node too if
+  the job can start right away. If it can't place the job, it tells you why and leaves
+  the job alone, so your own rules can take over.
 
-Slurm still schedules: priorities, fair-share, backfill and limits work as before.
+Slurm stays in charge of scheduling. Priorities, fair-share, backfill and limits all work
+just like before; sjp only decides where a job should go.
 
-The [README](https://github.com/KasperSkytte/slurmjobpacker#readme) covers installation
-and the basics. This wiki has the details:
+The [README](https://github.com/KasperSkytte/slurmjobpacker#readme) gets you installed.
+This wiki goes into more depth:
 
-- [[How sjp decides]]: the placement table, node pins, time-aware pins, long waits
-- [[Using sjp in job_submit|Using sjp in job submit]]: `sjp.place()`, its return values, and settings
+- [[Decision making]]: how sjp chooses partitions and nodes
+- [[Using sjp in job_submit|Using sjp in job submit]]: calling `sjp.place()` from your script
 - [[Configuration reference]]: every setting in `sjp.toml`
-- [[QOS limits and flex]]: helping jobs held by per-user or per-account CPU caps
-- [[Logs and AdminComment]]: what sjp records, and where
-- [[Dry run and going live]]: from `observe` to `enforce`, and backing out
-- [[Troubleshooting]]: why a job was not placed, pinned or moved
+- [[QOS limits and flex]]: helping jobs that wait only because of a CPU cap
+- [[Logs and AdminComment]]: finding out what sjp did, and why
+- [[Dry run and going live]]: trying it safely, switching it on, and backing out
+- [[Troubleshooting]]: when things don't go as expected
 - [[Upgrading]]

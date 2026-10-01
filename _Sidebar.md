@@ -1,6 +1,6 @@
 **[[Home]]**
 
-- [[How sjp decides]]
+- [[Decision making]]
 - [[Using sjp in job_submit|Using sjp in job submit]]
 - [[Configuration reference]]
 - [[QOS limits and flex]]

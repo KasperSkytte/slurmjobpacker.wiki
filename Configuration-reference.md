@@ -1,15 +1,17 @@
 # Configuration reference
 
-`sjpd` reads `/etc/sjp/sjp.toml` (or the file given with `-c`, or `$SJP_CONFIG`).
-Anything not set takes the default below. Restart `sjpd` after a change. To print every
+`sjpd` reads its settings from `/etc/sjp/sjp.toml`, or from the file you give with `-c`
+or `$SJP_CONFIG`. You only need to write down what you want to change; everything else
+takes the default listed here. Remember to restart `sjpd` after editing it. To see every
 setting with its default:
 
 ```sh
 python3 -m sjp.daemon --print-config
 ```
 
-Partitions, their `PriorityTier`, nodes and QOS caps are read from Slurm, not
-configured here.
+You won't find partitions, nodes or QOS caps here: sjp reads those straight from Slurm,
+including each partition's `PriorityTier`. Most sites only ever touch `[general] mode`
+and perhaps `[limits] mode`.
 
 ## [general]
 
@@ -51,7 +53,7 @@ configured here.
 | `buckets.cpus` | `[1, 4, 8, 16, 32, 64, 128]` | CPU bucket edges |
 | `buckets.walltime_h` | `[1, 6, 24, 72]` | time limit bucket edges, in hours |
 
-See [[How sjp decides]] for what these mean.
+[[Decision making]] explains what these mean in practice.
 
 ## [pin]
 
@@ -94,5 +96,6 @@ python3 -m sjp.daemon [-c FILE] [--mode MODE] [--dry-run] [--state-dir DIR]
                       [--log-file FILE] [--text-log FILE] [--once] [--print-config]
 ```
 
-`--dry-run` forces `observe`. `--state-dir` also moves the logs there, unless
-`--log-file` or `--text-log` say otherwise. `--once` runs one scoring pass and exits.
+`--dry-run` forces `observe` mode, whatever the config says. `--state-dir` also puts the
+logs in that directory, unless you give `--log-file` or `--text-log` as well. `--once`
+does a single pass, prints it and exits, which is handy for testing.

@@ -1,9 +1,12 @@
 # Using sjp in job_submit.lua
 
-`sjp.place()` is called from your own `job_submit.lua`, which Slurm runs for every
-submission when `slurm.conf` has `JobSubmitPlugins=lua`.
+sjp doesn't replace your `job_submit.lua`; it's a function you call from it. Slurm runs
+`job_submit.lua` for every submission, as long as `slurm.conf` has
+`JobSubmitPlugins=lua`. You keep all your own rules, and decide where sjp gets a say.
 
 ## Loading it
+
+Load the module once, at the top of your script:
 
 ```lua
 local ok, sjp = pcall(dofile, "/opt/slurmjobpacker/lua/sjp.lua")
@@ -13,13 +16,13 @@ if not ok then
 end
 ```
 
-Load it once, at the top. With `pcall`, a missing or broken `sjp.lua` never breaks
-submissions: `sjp` is `nil` and your own rules apply.
+The `pcall` matters: if `sjp.lua` is missing or broken for any reason, submissions keep
+working. `sjp` is simply `nil`, and your own rules handle everything.
 
 ## Calling it
 
-Call it where your script chooses a batch job's partition, after your own special
-cases (reservations, GPU jobs, interactive jobs, ...):
+Call `sjp.place()` at the point where your script would pick a batch job's partition,
+after any special cases of your own (reservations, GPU jobs, interactive jobs and so on):
 
 ```lua
 function slurm_job_submit(job_desc, part_list, submit_uid)
@@ -29,7 +32,7 @@ function slurm_job_submit(job_desc, part_list, submit_uid)
         return slurm.SUCCESS
     end
 
-    -- not placed: your fallback, e.g. by memory per CPU
+    -- sjp didn't place it: your own fallback, for example by memory per CPU
     local cpus = job_desc.min_cpus or 1
     local per_cpu = job_desc.min_mem_per_cpu or (job_desc.min_mem_per_node or 0) / cpus
     job_desc.partition = per_cpu >= 6000 and "fat1,fat2" or "slim1,slim2"
@@ -37,56 +40,59 @@ function slurm_job_submit(job_desc, part_list, submit_uid)
 end
 ```
 
-`sjp.place()` never rejects a job and never returns an error to the user. It returns
-`true` when it placed the job, or `false` and a reason when it left it untouched:
+`sjp.place()` never rejects a job, and never shows users an error. It returns `true`
+when it placed the job. Otherwise it returns `false` and a short reason, and leaves the
+job exactly as it was:
 
-| reason | meaning |
+| reason | what it means |
 |---|---|
 | `"no room"` | no node that could hold the job has room for it right now |
-| `"no table"` | `sjpd` is not running, or the disable file exists |
-| `"stale"` | `sjpd` has not updated the table or the node data recently |
+| `"no table"` | `sjpd` isn't running, or the disable file exists |
+| `"stale"` | `sjpd` hasn't updated its information recently |
 | `"not batch"` | an interactive job (`salloc`, `srun`) |
 | `"gpu"` | the job asks for GPUs |
 | `"reservation"` | the job runs in a reservation |
 | `"constraint"` | the job asks for node features (`--constraint`) |
 | `"multi-node"` | the job asks for more than one node (`-N 2` or more) |
 | `"no memory"` | the job asks for all of a node's memory (`--mem=0`) |
-| `"error"` | something went wrong; the error is in the `slurmctld` log |
+| `"error"` | something went wrong; the details are in the `slurmctld` log |
 
-To treat reasons differently:
+If you'd like to handle some reasons differently, keep the second value:
 
 ```lua
 local placed, why = sjp.place(job_desc, submit_uid)
 if not placed and why == "no room" then
-    -- e.g. allow every partition the job fits in
+    -- for example, allow every partition the job fits in
 end
 ```
 
-When it places a job, `sjp.place()` sets `job_desc.partition`, for a pin also
-`job_desc.req_nodes`, and `job_desc.admin_comment` if it was empty (see
+When sjp does place a job, it sets `job_desc.partition`; for a pinned job also
+`job_desc.req_nodes`; and `job_desc.admin_comment` if that was empty (see
 [[Logs and AdminComment]]).
 
 ## Settings
 
-Set these after loading, in `job_submit.lua`:
+There are only a few, and you set them in `job_submit.lua` right after loading sjp:
 
-| setting | default | |
+| setting | default | what it does |
 |---|---|---|
-| `sjp.config.verbose` | `false` | `true` logs each job's shape and node in detail |
-| `sjp.config.table_path` | `/run/sjp/policy.lua` | change only if `[general] state_dir` moved |
-| `sjp.config.disable_path` | `/etc/sjp/disable` | change only if `[general] disable_file` moved |
+| `sjp.config.verbose` | `false` | set to `true` to log each job's shape and node in detail |
+| `sjp.config.table_path` | `/run/sjp/policy.lua` | only change it if you moved `[general] state_dir` |
+| `sjp.config.disable_path` | `/etc/sjp/disable` | only change it if you moved `[general] disable_file` |
 
-## The example script
+## Starting from the example script
 
-If your cluster has no `job_submit.lua`, copy
-[`lua/job_submit.lua`](https://github.com/KasperSkytte/slurmjobpacker/blob/main/lua/job_submit.lua)
-next to `slurm.conf`. It sends `salloc`/`srun` jobs to an `interactive` partition if
-there is one, optionally sends GPU jobs to `GPU_PARTITION`, lets sjp place every other
-batch job, and when sjp does not place one, applies `SLIM`/`FAT` by `FAT_ABOVE` MB per
-CPU if you set them. The Ansible role can install it (`sjp_job_submit_install: true`).
+If your cluster doesn't have a `job_submit.lua` yet, the repository has one you can copy
+next to `slurm.conf`:
+[`lua/job_submit.lua`](https://github.com/KasperSkytte/slurmjobpacker/blob/main/lua/job_submit.lua).
+It sends `salloc` and `srun` jobs to an `interactive` partition if you have one, can send
+GPU jobs to a GPU partition, and lets sjp place every other batch job. If you fill in
+`SLIM`, `FAT` and `FAT_ABOVE`, it also applies a simple memory-per-CPU rule whenever sjp
+doesn't place a job. The Ansible role can install it for you
+(`sjp_job_submit_install: true`).
 
-## Reloading
+## After upgrading sjp
 
-Slurm reloads `job_submit.lua` itself when the file changes, but not files it loads with
-`dofile`. After upgrading sjp, run `scontrol reconfigure` so `slurmctld` loads the new
-`sjp.lua`.
+Slurm notices when `job_submit.lua` itself changes and reloads it, but it doesn't notice
+changes to files it loads with `dofile`. So after upgrading sjp, run
+`scontrol reconfigure` to make `slurmctld` load the new `sjp.lua`.
