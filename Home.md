@@ -29,4 +29,5 @@ This wiki goes into more depth:
 - [[Logs and AdminComment]]: finding out what sjp did, and why
 - [[Dry run and going live]]: trying it safely, switching it on, and backing out
 - [[Troubleshooting]]: when things don't go as expected
+- [[Limitations]]: what sjp doesn't do
 - [[Upgrading]]

@@ -7,4 +7,5 @@
 - [[Logs and AdminComment]]
 - [[Dry run and going live]]
 - [[Troubleshooting]]
+- [[Limitations]]
 - [[Upgrading]]
