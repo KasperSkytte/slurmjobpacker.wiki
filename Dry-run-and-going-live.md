@@ -33,7 +33,7 @@ good overview.
    It doesn't write a table yet, so `sjp.place()` returns `false, "no table"` and your
    own rules keep placing jobs.
 2. **Add `sjp.place()` to your `job_submit.lua`** (see
-   [[Using sjp in job_submit|Using sjp in job submit]]), make sure `slurm.conf` has
+   [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]), make sure `slurm.conf` has
    `JobSubmitPlugins=lua`, and run `scontrol reconfigure`. Still nothing changes.
 3. **Switch to `advise`** and restart `sjpd`. sjp now chooses partitions for new jobs.
    Keep an eye on the `slurmctld` log and on new jobs' `AdminComment`.

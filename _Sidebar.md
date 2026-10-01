@@ -1,7 +1,7 @@
 **[[Home]]**
 
 - [[Decision making]]
-- [[Using sjp in job_submit|Using sjp in job submit]]
+- [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]
 - [[Configuration reference]]
 - [[QOS limits and flex]]
 - [[Logs and AdminComment]]

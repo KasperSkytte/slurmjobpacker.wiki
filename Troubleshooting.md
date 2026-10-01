@@ -20,7 +20,7 @@ The log line gives the reason:
 - **`error`**: something went wrong in the Lua code. The error is in the `slurmctld`
   log, just above the sjp line. Please report it!
 - Any other reason means the job is one sjp deliberately leaves alone; see
-  [[Using sjp in job_submit|Using sjp in job submit]].
+  [[Using sjp in job_submit.lua|Using sjp in job submit.lua]].
 
 ## "I upgraded sjp, but nothing changed"
 

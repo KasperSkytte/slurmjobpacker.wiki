@@ -23,7 +23,7 @@ The [README](https://github.com/KasperSkytte/slurmjobpacker#readme) gets you ins
 This wiki goes into more depth:
 
 - [[Decision making]]: how sjp chooses partitions and nodes
-- [[Using sjp in job_submit|Using sjp in job submit]]: calling `sjp.place()` from your script
+- [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]: calling `sjp.place()` from your script
 - [[Configuration reference]]: every setting in `sjp.toml`
 - [[QOS limits and flex]]: helping jobs that wait only because of a CPU cap
 - [[Logs and AdminComment]]: finding out what sjp did, and why
