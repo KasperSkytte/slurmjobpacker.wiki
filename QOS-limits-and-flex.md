@@ -50,7 +50,7 @@ can actually start.
   to its own QOS. If `sjpd` restarts, it moves back every job still waiting in the flex
   QOS.
 - A job that was moved isn't moved again for 5 minutes (`cooldown_seconds`).
-- The job's own QOS is written in its `AdminComment` (`;flex=normal`), so sjp, and you,
+- The move is written in its `AdminComment` (`;qos=normal>flex`), so sjp, and you,
   always know where it came from.
 - Arrays, GPU jobs, pinned jobs and multi-node jobs aren't moved.
 

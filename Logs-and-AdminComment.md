@@ -19,7 +19,7 @@ AdminComment=sjp:pin=bio-node01;from=zen3,zen5;job=4c,16G,4.0G/c;free=60c,293G,4
 | `v=` | the version of the placement table |
 | `time=`, `busy=` | with `[pin] time_aware`: the job's time limit, and how long the node's jobs still ran |
 | `released=` | replaces `pin=` once `sjpd` removed a pin that did not start |
-| `flex=` | the job's own QOS, when it was moved to the flex QOS |
+| `qos=` | `normal>flex`: the job was moved from its own QOS to the flex QOS (it stays after the job moves back) |
 
 sjp only writes to an empty `AdminComment`, so it never overwrites something you put
 there. `sjpd` relies on these notes too: it only ever releases its own pins, only widens
