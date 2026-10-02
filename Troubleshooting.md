@@ -49,7 +49,7 @@ Go through these in order:
    `MaxCpuPerAccount` count.
 2. Is `sjpd` in `enforce` mode, with `[limits] mode` set, and no disable file?
 3. Is the cluster idle enough? `idle_fraction` in `/run/sjp/status.json` has to reach
-   `raise_above` (0.25).
+   `min_idle_share` (0.25).
 4. Would the jobs fit on a single node's free space right now?
 5. Have you waited long enough? `global` mode waits about 75 seconds before lifting the
    caps, and 5 minutes between two pulses.

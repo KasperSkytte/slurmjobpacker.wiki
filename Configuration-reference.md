@@ -81,7 +81,7 @@ and perhaps `[limits] mode`.
 | `mode` | `"off"` | `off`, `global` or `flex`; see [[QOS limits and flex]] |
 | `state_file` | `"/var/lib/sjp/limits.json"` | `global`: the base caps while a pulse is on, so a crash mid-pulse is undone |
 | `ceiling` | `2.0` | `global`: the raised caps, as a multiple of base |
-| `raise_above` | `0.25` | the idle share of placeable capacity needed to act |
+| `min_idle_share` | `0.25` | act only while at least this share of the placeable capacity is idle (called `raise_above` in v1.8 and older, which still works) |
 | `lower_below` | `0.10` | `global`: end a pulse early below this |
 | `hysteresis` | `5` | `global`: checks in a row that must call for a pulse |
 | `pulse_seconds` | `60.0` | `global`: how long the caps stay raised |

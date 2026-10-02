@@ -14,7 +14,7 @@ Only for jobs that are waiting purely because of a CPU cap, which Slurm shows as
 pending reason `QOSMaxCpuPerUserLimit` or `MaxCpuPerAccount`. And only when:
 
 - the job would fit on one node's free CPUs and memory right now, and
-- at least a quarter of the cluster's placeable capacity is idle (`raise_above`). Free
+- at least a quarter of the cluster's placeable capacity is idle (`min_idle_share`). Free
   CPUs on nodes that have run out of memory don't count towards that.
 
 Jobs held back by other limits, such as memory, number of jobs or group limits, are left
