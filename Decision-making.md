@@ -29,6 +29,26 @@ python3 -m sjp.fit --since 2026-01-01
 When sjp considers putting a job somewhere, it asks how much placeable capacity would be
 lost by doing so. The less is lost, the better the fit.
 
+## Reservations
+
+sjp treats a reservation like a job that's planned on its nodes. A reservation can hold
+whole nodes, or only some cores on them; `scontrol show reservation` lists those per
+node, and sjp counts each core with the node's threads. Memory can't be reserved, so
+sjp assumes a reservation takes the node's memory in the same proportion as its CPUs.
+
+- **A reservation that is active now** counts as allocated, so its CPUs and memory
+  aren't free for anyone else. CPUs already used by jobs running inside the reservation
+  aren't counted twice.
+- **A reservation that starts later** only counts against jobs that would still be
+  running when it starts, judged by their time limit. A 30-minute job can use a node
+  whose reservation starts in two hours; a four-hour job can't. A job without a time
+  limit counts as running into every reservation.
+
+Active reservations count everywhere, including when choosing partitions. Upcoming ones
+count in the "is there room now" check, in node pins and in moves to the flex QOS, where
+the job's own time limit is known. The free space noted in a pinned job's `AdminComment` is what
+was left after reservations.
+
 ## Choosing partitions
 
 Working this out for every job at submission time would be too slow, so `sjpd` does the
