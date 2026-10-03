@@ -6,7 +6,9 @@ into the nodes so that CPUs, memory and time run out together.
 ![The 3D view of a demo cluster: three slim and three fat nodes, the jobs in them, and the waiting jobs on the left](images/visualizer-3d.png)
 
 - **Every node is a box.** Its width is its CPUs, its height its memory, and its depth
-  time: the front face is now, and further back is later, up to two weeks.
+  time: the front face is now, and further back is later, up to two weeks. The axes
+  are marked in CPUs, GB and hours or days. Nodes stand in rows, one row per partition,
+  named at the end of the row. A node running nothing is tinted green and says "idle".
 - **Every running job is a box inside its node,** as wide as its CPUs, as tall as its
   memory and as deep as the time it has left. The jobs on a node are stacked corner to
   corner, so the node is full when the stack reaches its far corner. The green box at
@@ -68,8 +70,9 @@ sudo systemctl daemon-reload && sudo systemctl enable --now sjp-viz
 
 With the Ansible role, set `sjp_viz_enabled: true` instead.
 
-In the page: drag to turn, scroll to zoom, click a job. **R** turns the view slowly,
-**L** hides the job labels and **H** hides the help panels.
+In the page: drag to turn, right-drag (or Ctrl+drag) to move the view, scroll to zoom,
+and click a job. **R** turns the view slowly, **L** hides the job labels and **H** hides
+all panels, in both views.
 
 ## Demo mode
 
