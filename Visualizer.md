@@ -54,7 +54,14 @@ ssh -L 8650:localhost:8650 <controller>
 Use `--bind 0.0.0.0` only if your network is trusted. The page loads three.js from a
 CDN, so the browser (not the controller) needs internet access.
 
-With the Ansible role, set `sjp_viz_enabled: true` to run it as the `sjp-viz` service.
+To keep it running, install it as a service next to `sjpd`:
+
+```sh
+sudo cp systemd/sjp-viz.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now sjp-viz
+```
+
+With the Ansible role, set `sjp_viz_enabled: true` instead.
 
 In the page: drag to turn, scroll to zoom, click a job. **R** turns the view slowly,
 **L** hides the job labels and **H** hides the help panels.
