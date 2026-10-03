@@ -14,6 +14,22 @@ into the nodes so that CPUs, memory and time run out together.
 - **Colour** shows each job's memory per CPU, from blue (little) to orange (a lot).
   Each box is labelled with its job ID and memory per CPU; click it for the details.
 
+## The 2D view
+
+At `/2d` (or the "2D view" link) the same cluster is drawn flat, with CPUs and memory
+only. Every node is a pair of bars, CPUs above and memory below, each as long as that
+node has. Every job takes its share of both, and a band joins the two:
+
+- a straight band: the job's memory per CPU matches the node's;
+- a band that widens downwards: the job needs more memory per CPU than the node has;
+- a band that narrows: it needs less.
+
+What is left is shown in green at the end of each bar. When one bar is full and the
+other is not, the rest is stranded, and the node says so (for example "CPUs full · 60G
+memory left over"). Waiting jobs are chips above or beside the nodes, as wide as their
+CPUs; when one starts, it flies into its node and splits into its two segments. The 2D
+view needs no three.js, so it also works without internet access.
+
 ## Running it
 
 On the controller where sjp is installed:
@@ -66,5 +82,14 @@ python3 -m sjp.viz --demo --port 8651 &
 ~/sjp-rec/bin/python tools/record_demo.py demo.mp4 --seconds 10
 ```
 
-`--size 1080x1920` makes a vertical video for phones; `--sim` sets how much simulated
-time passes per frame, and `--orbit` how far the camera turns.
+`--view 2d` records the 2D view instead (much faster). For phones, try a vertical video
+with two nodes and bigger text:
+
+```sh
+~/sjp-rec/bin/python tools/record_demo.py demo-phone.mp4 --size 1080x1920 --ui 2 \
+    --slim 1 --fat 1 --load 2.2 --orbit -0.2
+```
+
+`--sim` sets how much simulated time passes per frame, `--orbit` how far the camera turns
+(3D only), and `--slim`/`--fat` the number of nodes in the demo cluster. In the browser,
+`?ui=2` makes the text panels bigger.
