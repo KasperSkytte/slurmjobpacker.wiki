@@ -3,6 +3,8 @@
 sjp comes with a live 3D view of the cluster. It shows what sjp tries to do: fit jobs
 into the nodes so that CPUs, memory and time run out together.
 
+![The 3D view of a demo cluster: three slim and three fat nodes, the jobs in them, and the waiting jobs on the left](images/visualizer-3d.png)
+
 - **Every node is a box.** Its width is its CPUs, its height its memory, and its depth
   time: the front face is now, and further back is later, up to two weeks.
 - **Every running job is a box inside its node,** as wide as its CPUs, as tall as its
@@ -15,6 +17,8 @@ into the nodes so that CPUs, memory and time run out together.
   Each box is labelled with its job ID and memory per CPU; click it for the details.
 
 ## The 2D view
+
+![The 2D view of the same demo cluster: a pair of bars per node, CPUs above and memory below](images/visualizer-2d.png)
 
 At `/2d` (or the "2D view" link) the same cluster is drawn flat, with CPUs and memory
 only. Every node is a pair of bars, CPUs above and memory below, each as long as that
