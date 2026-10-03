@@ -6,27 +6,14 @@ Live view of the cluster: `python3 -m sjp.viz`.
 
 ## 3D
 
-- Node = box: CPUs × memory × time (front is now, back is two weeks ahead). One row per
-  partition. Idle nodes are tinted green.
-- Job = box inside its node: CPUs × memory × time left. Jobs are stacked corner to corner,
-  so a node is full when the stack reaches its far corner.
-- Dashed diagonal: the node's own memory per CPU. A stack above it runs out of memory
-  first, below it of CPUs.
-- Green box: free space and its memory per CPU.
-- Colour and label: memory per CPU (GB/C). Click a job for details.
-- Waiting jobs stand beside the nodes and move in when they start.
-
-Controls: drag to turn, right-drag or Ctrl+drag to move, scroll to zoom. **R** rotate,
-**L** labels, **H** hide panels.
+Each node is a box of CPUs × memory × time; each running job a box inside it. The dashed
+diagonal is the node's memory per CPU. Drag to turn, right-drag to move, click a job.
 
 ## 2D (`/2d`)
 
 ![2D view of the same cluster: CPU and memory bars per node](images/visualizer-2d.png)
 
-Per node: a CPU bar and a memory bar. Each job takes its share of both, joined by a band;
-a slanted band means its memory per CPU differs from the node's. Stranded capacity is
-named (e.g. "CPUs full · 60 GB memory left over"). Needs no internet access (3D loads
-three.js from a CDN).
+The same in CPUs and memory only, as a pair of bars per node.
 
 ## Running it
 
