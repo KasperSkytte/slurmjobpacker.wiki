@@ -6,8 +6,8 @@ Every job sjp places gets a short note in its `AdminComment`, so you can see wha
 did with `scontrol show job <id>`, without digging through logs:
 
 ```
-AdminComment=sjp:placed=zen3,zen5;job=4c,16G,4.0G/c;v=20
-AdminComment=sjp:pin=bio-node01;from=zen3,zen5;job=4c,16G,4.0G/c;free=60c,293G,4.9G/c;v=20
+AdminComment=sjp:placed=slim1,slim2;job=4c,16G,4.0G/c;v=20
+AdminComment=sjp:pin=node01;from=slim1,slim2;job=4c,16G,4.0G/c;free=60c,293G,4.9G/c;v=20
 ```
 
 | field | meaning |
@@ -30,11 +30,11 @@ jobs that sjp placed, and moves flex jobs back to the QOS written there.
 Every call to `sjp.place()` leaves one line in the `slurmctld` log:
 
 ```
-sjp: uid=101632 name='wrap' -> zen3 (v20 b0,1,1 pin=bio-node01)
-sjp: uid=101632 name='big' -> not placed (no room)
+sjp: uid=1000 name='wrap' -> slim1 (v20 b0,1,1 pin=node01)
+sjp: uid=1000 name='big' -> not placed (no room)
 ```
 
-The first job went to partition `zen3` and was pinned to `bio-node01`; the second
+The first job went to partition `slim1` and was pinned to `node01`; the second
 wasn't placed, because no node had room for it. `v20` is the version of the placement
 table, and `b0,1,1` is the group the job fell into (memory per CPU, CPUs and time limit,
 see [[Decision making]]). If you see `refit`, sjp dropped partitions that were too small

@@ -14,7 +14,8 @@ into the nodes so that CPUs, memory and time run out together.
 - **Waiting jobs** stand in a column beside the nodes, highest priority first, and move
   into their node when they start.
 - **Colour** shows each job's memory per CPU, from blue (little) to orange (a lot).
-  Each box is labelled with its job ID and memory per CPU; click it for the details.
+  Each box is labelled with its job ID and its memory per CPU in GB (GB/C); click it
+  for the details.
 
 ## The 2D view
 
@@ -29,7 +30,7 @@ node has. Every job takes its share of both, and a band joins the two:
 - a band that narrows: it needs less.
 
 What is left is shown in green at the end of each bar. When one bar is full and the
-other is not, the rest is stranded, and the node says so (for example "CPUs full · 60G
+other is not, the rest is stranded, and the node says so (for example "CPUs full · 60 GB
 memory left over"). Waiting jobs are chips above or beside the nodes, as wide as their
 CPUs; when one starts, it flies into its node and splits into its two segments. The 2D
 view needs no three.js, so it also works without internet access.
