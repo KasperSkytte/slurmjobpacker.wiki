@@ -11,7 +11,10 @@ into the nodes so that CPUs, memory and time run out together.
   named at the end of the row. A node running nothing is tinted green and says "idle".
 - **Every running job is a box inside its node,** as wide as its CPUs, as tall as its
   memory and as deep as the time it has left. The jobs on a node are stacked corner to
-  corner, so the node is full when the stack reaches its far corner. The green box at
+  corner, so the node is full when the stack reaches its far corner. A dashed diagonal
+  on the front of each node marks its own memory per CPU: a stack that follows it uses
+  CPUs and memory at the rate the node has them, and one that runs above or below it
+  will run out of memory or CPUs first. The green box at
   the front shows what is still free, and its memory per CPU.
 - **Waiting jobs** stand in a column beside the nodes, highest priority first, and move
   into their node when they start.
