@@ -15,8 +15,8 @@ diagonal is the node's memory per CPU. Drag to turn, right-drag to move, click a
 
 The same in CPUs and memory only, as a pair of bars per node.
 
-In both views, **C** (or a click on the legend) switches the colours between memory per
-CPU and fit to the node (`?color=fit` to start so).
+Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
+legend) switches to memory per CPU (`?color=mpc` to start so).
 
 ## Running it
 
