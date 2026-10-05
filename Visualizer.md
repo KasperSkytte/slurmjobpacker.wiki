@@ -7,8 +7,9 @@ Live view of the cluster: `python3 -m sjp.viz`.
 ## 3D
 
 Each node is a box of CPUs × memory × time; each running job a box inside it, as deep as
-its time limit and filled up to its run time (white line). The dashed diagonal is the
-node's memory per CPU. Drag to turn, right-drag to move, click a job.
+its time limit and filled up to its run time (white line). On the front, red is what the
+jobs use (CPUs × memory), green what is free. The dashed diagonal is the node's memory per
+CPU. Drag to turn, right-drag to move, click a job.
 
 ## 2D (`/2d`)
 
