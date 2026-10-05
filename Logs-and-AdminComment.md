@@ -18,9 +18,10 @@ AdminComment=sjp:pin=node01;from=slim1,slim2;job=4c,16G,4.0G/c;free=60c,293G,4.9
 | `v=` | placement table version |
 | `time=`, `busy=` | `time_aware`: job time limit; time left on the node's jobs |
 | `released=` | replaces `pin=` after an unstarted pin is removed |
+| `moved=` | `slim1>fat1`: partitions changed by the latest recheck |
 | `qos=` | `normal>flex`: moved to the flex QOS (kept after moving back) |
 
-`sjpd` relies on these marks: it only releases its own pins, widens jobs sjp placed, and
+`sjpd` relies on these marks: it only releases its own pins, moves and widens jobs sjp placed, and
 moves flex jobs back to the recorded QOS.
 
 ## slurmctld log
@@ -52,5 +53,5 @@ python3 -m sjp.report /var/log/sjp/decisions.jsonl --summary
 python3 -m sjp.report /var/log/sjp/decisions.jsonl --only different,excluded
 ```
 
-Actions: `write_policy_table`, `release_pin`, `widen_partitions`, `set_qos_cpu_limits`,
+Actions: `write_policy_table`, `release_pin`, `move_partitions`, `widen_partitions`, `set_qos_cpu_limits`,
 `flex_job`, `unflex_job`; each says whether it ran or why not.

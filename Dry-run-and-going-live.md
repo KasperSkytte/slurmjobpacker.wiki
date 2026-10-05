@@ -25,7 +25,7 @@ Summary: `python3 -m sjp.report ~/sjp-dry/decisions.jsonl --summary`.
 2. Add `sjp.place()` to `job_submit.lua`, ensure `JobSubmitPlugins=lua`,
    `scontrol reconfigure`.
 3. `mode = "advise"`, restart `sjpd`: partitions are chosen.
-4. `mode = "enforce"`, restart `sjpd`: pins, widening and QOS limits too.
+4. `mode = "enforce"`, restart `sjpd`: pins, rechecks, widening and QOS limits too.
 
 ## Backing out
 

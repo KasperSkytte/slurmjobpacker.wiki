@@ -6,14 +6,15 @@ Live view of the cluster: `python3 -m sjp.viz`.
 
 ## 3D
 
-Each node is a box of CPUs × memory × time; each running job a box inside it. The dashed
-diagonal is the node's memory per CPU. Drag to turn, right-drag to move, click a job.
+Each node is a box of CPUs × memory × time; each running job a box inside it, as deep as
+its time limit and filled up to its run time (white line). The dashed diagonal is the node's memory per CPU. Drag to turn, right-drag to move, click a job.
 
 ## 2D (`/2d`)
 
 ![2D view of the same cluster: CPU and memory bars per node](images/visualizer-2d.png)
 
-The same in CPUs and memory only, as a pair of bars per node.
+The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
+total on the right, the free memory per CPU in between.
 
 Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
 legend) switches to memory per CPU (`?color=mpc` to start so).

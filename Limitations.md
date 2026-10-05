@@ -10,3 +10,5 @@
 - **Over-cap jobs run to completion** ([[QOS limits and flex]]).
 - **One `sjpd` per cluster;** on a backup controller `sjp.place()` returns `false`.
 - **Upgrades need `scontrol reconfigure`.**
+
+Known bugs and feature requests: [Issues](https://github.com/KasperSkytte/slurmjobpacker/issues).

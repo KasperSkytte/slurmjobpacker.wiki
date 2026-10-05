@@ -8,7 +8,7 @@ Partitions, nodes, `PriorityTier` and QOS caps come from Slurm.
 
 | setting | default | |
 |---|---|---|
-| `mode` | `"observe"` | `observe`: log only. `advise`: + choose partitions. `enforce`: + pins, widening, QOS limits |
+| `mode` | `"observe"` | `observe`: log only. `advise`: + choose partitions. `enforce`: + pins, rechecks, widening, QOS limits |
 | `state_dir` | `"/run/sjp"` | `policy.lua`, `status.json` |
 | `log_file` | `"/var/log/sjp/decisions.jsonl"` | JSON lines |
 | `text_log` | `"/var/log/sjp/sjp.log"` | readable log; `""` = off |
@@ -64,6 +64,12 @@ See [[Decision making]].
 | `enabled` | `true` | `enforce` only |
 | `budget_hours` | `{fat = 1.0, slim = 4.0}` | max wait for *Resources*/*Priority* |
 | `fat_ratio_threshold` | `6000` | MB/CPU |
+
+## [recheck]
+
+| setting | default | |
+|---|---|---|
+| `interval` | `60` | seconds; `enforce` only; `0` = off |
 
 ## [limits]
 

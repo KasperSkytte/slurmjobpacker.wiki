@@ -59,6 +59,8 @@ For a job that can start now, sjp sets `--nodelist`:
 - no pin if only one node fits, or all are about equal (`min_gain`, `min_ratio_gain`).
 
 Pins not started within `release_after` (60 s) are removed and partitions restored.
+Pending jobs tied to one node (pins or `--nodelist`) count as taken there, so a burst of
+submissions isn't pinned to the same free space.
 
 ## Time-aware pins
 
@@ -71,8 +73,17 @@ time_cost = max(0, log(job time limit / time until the node's jobs end))
 Empty nodes count as busy for 1 minute, so jobs join busy nodes and long jobs gather.
 The plugin remembers its own pins for 30 s (the queue is read every 8 s).
 
+## Rechecks (`enforce`)
+
+Jobs that start, end or are cancelled change what fits where, so a choice made at
+submission goes stale. Every minute (`[recheck] interval`) sjp chooses again for each pending
+job it placed (*None*, *Resources* or *Priority*) and moves it if the choice changed and a
+node there has room. Highest priority first, only as many as fit. Nodes are not re-pinned:
+Slurm already starts any pending job that fits.
+
 ## Long waits (`enforce`)
 
 Jobs sjp placed that pend for *Resources* or *Priority* beyond their budget (1 h at
 ≥ 6000 MB/CPU, 4 h otherwise, from eligibility) are widened once to every partition big
-enough. Not arrays, GPU, pinned or multi-node jobs, nor jobs your own rules placed.
+enough (`[starvation] enabled`). Not arrays, GPU, pinned or multi-node jobs, nor jobs
+your own rules placed.
