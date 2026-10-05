@@ -2,16 +2,17 @@
 
 Live view of the cluster: `python3 -m sjp.viz`.
 
-![3D view of a demo cluster: three slim and three fat nodes, and waiting jobs on the left](images/visualizer-3d.png)
+![3D view of a demo cluster: three slim and three fat nodes, and waiting jobs on the left](images/visualizer-3d.webp)
 
 ## 3D
 
 Each node is a box of CPUs × memory × time; each running job a box inside it, as deep as
-its time limit and filled up to its run time (white line). The dashed diagonal is the node's memory per CPU. Drag to turn, right-drag to move, click a job.
+its time limit and filled up to its run time (white line). The dashed diagonal is the
+node's memory per CPU. Drag to turn, right-drag to move, click a job.
 
 ## 2D (`/2d`)
 
-![2D view of the same cluster: CPU and memory bars per node](images/visualizer-2d.png)
+![2D view of the same cluster: CPU and memory bars per node](images/visualizer-2d.webp)
 
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.

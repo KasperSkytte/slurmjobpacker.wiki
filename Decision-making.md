@@ -71,7 +71,8 @@ time_cost = max(0, log(job time limit / time until the node's jobs end))
 ```
 
 Empty nodes count as busy for 1 minute, so jobs join busy nodes and long jobs gather.
-The plugin remembers its own pins for 30 s (the queue is read every 8 s).
+The plugin also counts the end times of its own pins for 30 s, since `sjpd` reads the
+queue only every 8 s.
 
 ## Rechecks (`enforce`)
 
