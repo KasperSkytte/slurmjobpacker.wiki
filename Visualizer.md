@@ -18,6 +18,8 @@ CPU. Drag to turn, right-drag to move, click a job.
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.
 
+Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID).
+
 Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
 legend) switches to memory per CPU (`?color=mpc` to start so).
 
