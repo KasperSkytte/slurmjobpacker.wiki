@@ -10,6 +10,7 @@ Places Slurm batch jobs on shared nodes so CPUs and memory run out together.
 Slurm still schedules. Installation: see the
 [README](https://github.com/KasperSkytte/slurmjobpacker#readme).
 
+- [[How it works]]
 - [[Decision making]]
 - [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]
 - [[Configuration reference]]

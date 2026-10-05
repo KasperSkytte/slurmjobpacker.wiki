@@ -1,5 +1,6 @@
 **[[Home]]**
 
+- [[How it works]]
 - [[Decision making]]
 - [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]
 - [[Configuration reference]]
