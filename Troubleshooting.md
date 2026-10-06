@@ -9,7 +9,7 @@ Start with the job's `slurmctld` log line (`grep "sjp:"`) and `AdminComment`. Mo
 |---|---|
 | `no table` | `sjpd` running? not `observe`? no disable file? `table_path` matches `state_dir`? |
 | `stale` | `sjpd` hung or slow `slurmctld` (`systemctl status sjpd`, `sjp.log`); or a backup controller |
-| `no room` | expected on a full cluster; your fallback applies |
+| `no room` | expected on a full cluster; your fallback applies, or set `[policy] always_place` |
 | `error` | Lua error just above the sjp line in the `slurmctld` log |
 
 Other reasons are jobs sjp skips by design ([[Using sjp in job_submit.lua|Using sjp in job submit.lua]]).

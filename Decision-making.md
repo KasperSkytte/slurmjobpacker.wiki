@@ -39,7 +39,9 @@ node's memory per CPU.
 
 1. skips interactive, GPU, reservation, `--constraint`, multi-node and `--mem=0` jobs;
 2. looks the job up and drops partitions too small for it;
-3. returns `false, "no room"` if no node in them has the CPUs and memory free now;
+3. if no node in them has the CPUs and memory free now: returns `false, "no room"`, or
+   with `always_place` uses the partitions the job's shape fits best on an empty cluster
+   (marked `room=no`);
 4. sets partitions, and the node for a pin;
 5. writes `AdminComment`, returns `true`.
 
@@ -74,13 +76,22 @@ Empty nodes count as busy for 1 minute, so jobs join busy nodes and long jobs ga
 The plugin also counts the end times of its own pins for 30 s, since `sjpd` reads the
 queue only every 8 s.
 
+## Waiting for room (`always_place`, `wait_for_room`)
+
+With `[pin] wait_for_room`, a job no node has room for is pinned to the node expected to
+have room for it first: its free space, less the jobs already waiting there, plus what its
+running jobs release by their time limits. Ties: higher `PriorityTier`, then name. Marked
+`eta=`. Not released after `release_after`; the recheck moves it, and it is released once
+the job is past its `[starvation]` budget (then widened as usual).
+
 ## Rechecks (`enforce`)
 
 Jobs that start, end or are cancelled change what fits where, so a choice made at
 submission goes stale. Every minute (`[recheck] interval`) sjp chooses again for each pending
-job it placed (*None*, *Resources* or *Priority*) and moves it if the choice changed and a
-node there has room. Highest priority first, only as many as fit. Nodes are not re-pinned:
-Slurm already starts any pending job that fits.
+job it placed (*None*, *Resources*, *Priority* or waiting on its pinned node) and moves it
+if the choice changed and a node there has room, dropping any wait pin. A job that still
+cannot start is re-pinned to the node now expected to have room first (`wait_for_room`).
+Highest priority first, only as many as fit.
 
 ## Long waits (`enforce`)
 

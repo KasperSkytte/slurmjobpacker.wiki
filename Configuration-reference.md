@@ -40,6 +40,7 @@ Partitions, nodes, `PriorityTier` and QOS caps come from Slurm.
 | `demand` | six `[MB per CPU, weight]` pairs | The memory per CPU jobs typically ask for, with weights. Free space counts as far as these jobs could use it (phi). Fit yours with `python3 -m sjp.fit --since <date>` |
 | `demand_median` | `4267` | MB/CPU; only for the stranded-CPU figure in the log |
 | `tolerance` | `0.25` | Besides the best partition, also allow those within this many CPUs of phi per job CPU |
+| `always_place` | `false` | Place jobs even when no node has room now, in the partitions their shape fits best on an empty cluster; otherwise `sjp.place()` returns `"no room"` and your rules apply. The recheck moves them once room opens |
 | `buckets.mem_per_cpu` | `[1024, 2048, 4096, 6144, 8192, 12288, 24576]` | MB/CPU bucket edges of the table |
 | `buckets.cpus` | `[1, 4, 8, 16, 32, 64, 128]` | CPU bucket edges |
 | `buckets.walltime_h` | `[1, 6, 24, 72]` | Time limit bucket edges, hours |
@@ -55,6 +56,7 @@ See [[Decision making]].
 | `min_ratio_gain` | `0.1` | Pin only if the chosen node beats the worst candidate by `min_gain` or by this much in \|log ratio\| (0.1 ≈ 10%); otherwise Slurm picks the node |
 | `release_after` | `60.0` | Seconds a pinned job may stay pending before `sjpd` removes the pin and restores its partitions |
 | `max_age` | `10.0` | Seconds; the plugin places and pins only from free-space data this fresh |
+| `wait_for_room` | `false` | With `always_place` and `[recheck]`: also pin those jobs to the node expected to have room first (from the time limits of the jobs running and waiting there). The recheck moves the pin; it is released only past the job's `[starvation]` budget. `enforce` only |
 | `time_aware` | `false` | Also weigh time limits: prefer nodes whose running jobs end around when the job would, so long jobs gather and nodes running short jobs empty together. Uses time limits, not real run times |
 
 ## [starvation]
@@ -69,7 +71,7 @@ See [[Decision making]].
 
 | setting | default | |
 |---|---|---|
-| `interval` | `60` | Seconds between rechecks of sjp's pending jobs: each is placed again against the cluster as it is now, and moved if the choice changed and a node there has room. `enforce` only; `0` = off |
+| `interval` | `60` | Seconds between rechecks of sjp's pending jobs: each is placed again against the cluster as it is now, and moved if the choice changed and a node there has room; with `wait_for_room`, re-pinned to the node now expected to have room first. `enforce` only; `0` = off |
 
 ## [limits]
 
