@@ -18,7 +18,10 @@ CPU. Drag to turn, right-drag to move, click a job.
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.
 
-Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID). A job's details (click it) include
+Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID). Jobs waiting for one
+node (sjp's pins, or `--nodelist`) are drawn at that node instead: in 2D in a column right
+of its card, in 3D as tiles in front of it. **P** puts them back in the queue
+(`?pinned=queue` to start so); the choice is remembered in the browser. A job's details (click it) include
 its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
 A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDING`,
