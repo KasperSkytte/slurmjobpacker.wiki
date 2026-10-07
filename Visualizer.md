@@ -20,6 +20,14 @@ total on the right, the free memory per CPU in between.
 
 Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID).
 
+A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDING`,
+`MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...). sjp places no jobs there.
+Power saving, `RESERVED` and `REBOOT_REQUESTED` don't count.
+
+Reservations are purple: in 2D the free CPUs a reservation holds are striped (for a whole
+node, its memory too), with the reservation's name and end, or start if it is to come. 3D
+shows only whole-node reservations, since memory cannot be reserved on its own.
+
 Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
 legend) switches to memory per CPU (`?color=mpc` to start so).
 
