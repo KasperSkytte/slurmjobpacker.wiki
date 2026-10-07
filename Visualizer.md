@@ -27,8 +27,8 @@ Power saving, `RESERVED` and `REBOOT_REQUESTED` don't count.
 
 Reservations are purple, listed per node with start, end and length. In 2D a reservation is
 one outlined block on the CPU bar: its own jobs, then its unused cores striped (for a whole
-node, its free memory too). 3D shows only whole-node reservations, since memory cannot be
-reserved on its own.
+node, its free memory too); click it for its details. In 3D only a whole-node reservation
+colours the node, since memory cannot be reserved on its own.
 
 Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
 legend) switches to memory per CPU (`?color=mpc` to start so).
