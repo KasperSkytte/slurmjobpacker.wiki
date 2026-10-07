@@ -18,7 +18,8 @@ CPU. Drag to turn, right-drag to move, click a job.
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.
 
-Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID).
+Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID). A job's details (click it) include
+its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
 A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDING`,
 `MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...). sjp places no jobs there.
