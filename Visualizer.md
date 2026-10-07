@@ -62,7 +62,8 @@ Ansible: `sjp_viz_enabled: true`.
 ## Demo and videos
 
 `python3 -m sjp.viz --demo`: simulated cluster (3 slim + 3 fat nodes, `--slim`/`--fat`),
-900× speed (`--speed`), jobs placed as sjp would. No Slurm needed.
+900× speed (`--speed`), jobs placed as sjp would, half of those waiting pinned to the node
+expected to have room first (`--pinned`). No Slurm needed.
 
 `tools/record_demo.py` records it frame by frame:
 
