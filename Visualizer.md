@@ -24,9 +24,10 @@ A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDI
 `MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...). sjp places no jobs there.
 Power saving, `RESERVED` and `REBOOT_REQUESTED` don't count.
 
-Reservations are purple: in 2D the free CPUs a reservation holds are striped (for a whole
-node, its memory too), with the reservation's name and end, or start if it is to come. 3D
-shows only whole-node reservations, since memory cannot be reserved on its own.
+Reservations are purple, listed per node with start, end and length. In 2D a reservation is
+one outlined block on the CPU bar: its own jobs, then its unused cores striped (for a whole
+node, its free memory too). 3D shows only whole-node reservations, since memory cannot be
+reserved on its own.
 
 Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
 legend) switches to memory per CPU (`?color=mpc` to start so).
