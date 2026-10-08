@@ -23,8 +23,9 @@ waiting for one node (sjp's pins, or `--nodelist`) are drawn at that node: in 2D
 right of its card, in 3D as tiles in front of it (the top 10 per node). A job's details (click
 it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
-A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDING`,
-`MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...). sjp places no jobs there.
+A node that takes no jobs is red, with what keeps jobs off it in the middle (`DOWN`,
+`DRAIN`, `NOT_RESPONDING`, `MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...) and
+the reason an admin gave. sjp places no jobs there.
 Power saving, `RESERVED` and `REBOOT_REQUESTED` don't count.
 
 Reservations are purple, listed per node with start, end and length. In 2D a reservation is
@@ -40,7 +41,7 @@ starts with one set.
 
 | key | | URL |
 |---|---|---|
-| **b** | nodes by how busy they are (on): grey idle, a brighter blue as CPUs fill, gold when every CPU is allocated; in 2D also the used / total figures | `?busy=0` |
+| **b** | nodes by how busy they are (on): blue when idle, yellow at half, red when every CPU is allocated; in 2D also the used / total figures | `?busy=0` |
 | **c** | job colours by memory per CPU, instead of fit to the node | `?color=mpc` |
 | **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
 | **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
