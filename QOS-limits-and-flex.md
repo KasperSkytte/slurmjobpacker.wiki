@@ -4,7 +4,8 @@ With `[limits] mode` set (and `enforce`), sjp helps jobs pending **only** on
 `QOSMaxCpuPerUserLimit` or `MaxCpuPerAccount` when:
 
 - the job fits one node's free CPUs and memory now, and
-- at least `min_idle_share` (25%) of placeable capacity is idle.
+- at least `min_idle_share` (25%) of placeable capacity is idle; with `count_pending`, after
+  counting the CPUs of jobs waiting for room (*Resources*, *Priority*) as taken.
 
 ## mode = "global"
 

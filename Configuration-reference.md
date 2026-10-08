@@ -84,6 +84,7 @@ See [[QOS limits and flex]].
 | `state_file` | `"/var/lib/sjp/limits.json"` | `global`: the base caps during a pulse, restored if `sjpd` stops mid-pulse |
 | `ceiling` | `2.0` | `global`: raised caps as a multiple of base |
 | `min_idle_share` | `0.25` | Act only while at least this share of the cluster's phi is idle (was `raise_above`, still accepted) |
+| `count_pending` | `false` | Count the CPUs of jobs waiting for room (*Resources*, *Priority*) as taken when working out the idle share: they get the idle capacity first. Not jobs the caps hold, or that cannot start yet |
 | `lower_below` | `0.10` | `global`: end a pulse early when the idle share falls below this |
 | `hysteresis` | `5` | `global`: consecutive checks that must meet the conditions before a pulse |
 | `pulse_seconds` | `60.0` | `global`: how long the caps stay raised |
