@@ -38,12 +38,15 @@ node's memory per CPU.
 `sjp.place()`:
 
 1. skips interactive, GPU, reservation, `--constraint`, multi-node and `--mem=0` jobs;
-2. looks the job up and drops partitions too small for it;
+2. looks the job up and drops partitions too small for it; for a job asking for nodes
+   (`--nodelist`, `--exclude`), considers only those nodes, and partitions holding them
+   (each holding every `--nodelist` node), or with `[policy] user_nodes = "ignore"`
+   drops the request;
 3. if no node in them has the CPUs and memory free now: returns `false, "no room"`, or
    with `always_place` uses the partitions the job's shape fits best on an empty cluster
    (marked `room=no`);
 4. sets partitions, and the node for a pin;
-5. writes `AdminComment`, returns `true`.
+5. writes `AdminComment`, returns `true`. A job it skips gets `sjp:skipped=<reason>`.
 
 Table older than `[cadence] policy_max_age` (300 s) or node data older than
 `[pin] max_age` (10 s): `false, "stale"`.
@@ -52,8 +55,9 @@ Table older than `[cadence] policy_max_age` (300 s) or node data older than
 
 For a job that can start now, sjp sets `--nodelist`:
 
-- only single-node jobs with an explicit memory request; not arrays, `--nodelist`,
-  `--exclude`, `--constraint`, `--gres`, `--exclusive`, held, future `--begin`, or
+- only single-node jobs with an explicit memory request; not arrays, `--nodelist` (the
+  user chose, unless `user_nodes = "ignore"`), `--gres`, `--exclusive`, held, future
+  `--begin`, or
   several tasks without `-N 1`; not when the user is at the QOS CPU cap;
 - within the highest-`PriorityTier` partition with room;
 - among nodes within `min_gain` (1 CPU of phi) of the best, the closest memory per CPU
@@ -91,7 +95,10 @@ submission goes stale. Every minute (`[recheck] interval`) sjp chooses again for
 job it placed (*None*, *Resources*, *Priority* or waiting on its pinned node) and moves it
 if the choice changed and a node there has room, dropping any wait pin. A job that still
 cannot start is re-pinned to the node now expected to have room first (`wait_for_room`).
-Highest priority first, only as many as fit.
+Highest priority first, only as many as fit, so a job whose priority you raise is moved
+first. Jobs the plugin skipped for want of room (`skipped=no room`, or `stale`) are taken
+over the same way once room opens: your rules placed them only as a fallback. Not jobs
+skipped for other reasons, nor jobs on the user's own `--nodelist`.
 
 ## Long waits (`enforce`)
 

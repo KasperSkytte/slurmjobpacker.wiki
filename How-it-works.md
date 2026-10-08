@@ -7,7 +7,7 @@ called from your `job_submit.lua` and places each batch job when it is submitted
 - if the job can start now, it also chooses the node (in the highest `PriorityTier`
   partition with room, the node whose free memory per CPU best matches the job's);
 - it returns `true` when it placed the job, or `false` and a reason (e.g. `"no room"`)
-  when it could not, leaving the job untouched. Your script decides what to do then,
+  when it could not, leaving the job to you (its `AdminComment` says why). Your script decides what to do then,
   e.g. apply its own fallback rule (see [[Using sjp in job_submit.lua|Using sjp in job submit.lua]]);
 - with `[policy] always_place`, it places a job even when no node has room: in the
   partitions its shape fits best, and with `[pin] wait_for_room` on the node expected to

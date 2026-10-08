@@ -3,7 +3,7 @@
 - **Single-node batch jobs only.** Multi-node, interactive, GPU, `--constraint` and
   reservation jobs are left to your rules.
 - **Pins only for plain jobs** (one node, explicit memory, starts now; not arrays,
-  `--nodelist`, `--exclude`, `--exclusive`, held, or several tasks without `-N 1`).
+  `--nodelist`, `--exclusive`, held, or several tasks without `-N 1`).
 - **"Room" = free now,** not "starts next": higher-priority jobs may go first. Without
   `always_place`, jobs no node has room for are left to your rules.
 - **`wait_for_room` estimates from time limits;** jobs that end early or late make the

@@ -25,7 +25,7 @@ end
 ```
 
 `sjp.place()` never rejects a job. It returns `true`, or `false` and a reason, leaving the
-job untouched:
+job to your rules (only its `AdminComment` says why: `sjp:skipped=<reason>`, if empty):
 
 | reason | |
 |---|---|
@@ -35,7 +35,9 @@ job untouched:
 | `"not batch"` | `salloc`/`srun` |
 | `"gpu"` | GPUs requested |
 | `"reservation"` | in a reservation |
-| `"constraint"` | `--constraint` |
+| `"constraint"` | `--constraint`: the user asks for particular hardware |
+| `"no usable node in --nodelist"` | the `--nodelist` nodes are down or not in sjp's partitions |
+| `"no partition holds those nodes"` | no partition holds every `--nodelist` node |
 | `"multi-node"` | `-N 2` or more |
 | `"no memory"` | `--mem=0` |
 | `"error"` | see the `slurmctld` log |
@@ -44,7 +46,9 @@ job untouched:
 local placed, why = sjp.place(job_desc, submit_uid)
 ```
 
-When placed: sets `partition`, `req_nodes` (pins) and `admin_comment` (if empty).
+When placed: sets `partition`, `req_nodes` (pins) and `admin_comment` (if empty). A job's
+own partition is replaced. Its `--nodelist` and `--exclude` are kept and sjp chooses among
+those nodes, or with `[policy] user_nodes = "ignore"` they are dropped.
 
 ## Settings
 

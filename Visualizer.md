@@ -18,11 +18,10 @@ CPU. Drag to turn, right-drag to move, click a job.
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.
 
-Waiting jobs: the top 50, in `squeue`'s order (priority, then job ID). Jobs waiting for one
-node (sjp's pins, or `--nodelist`) are drawn at that node instead: in 2D in a column right
-of its card, in 3D as tiles in front of it. **P** puts them back in the queue
-(`?pinned=queue` to start so); the choice is remembered in the browser. A job's details (click it) include
-its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
+Waiting jobs are in `squeue`'s order (priority, then job ID), the top 50 of them. Jobs
+waiting for one node (sjp's pins, or `--nodelist`) are drawn at that node: in 2D in a column
+right of its card, in 3D as tiles in front of it (the top 10 per node). A job's details (click
+it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
 A node that takes no jobs is red, with its state (`DOWN`, `DRAIN`, `NOT_RESPONDING`,
 `MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...). sjp places no jobs there.
@@ -33,8 +32,21 @@ one outlined block on the CPU bar: its own jobs, then its unused cores striped (
 node, its free memory too); click it for its details. In 3D only a whole-node reservation
 colours the node, since memory cannot be reserved on its own.
 
-Jobs are coloured by how their memory per CPU fits their node; **C** (or a click on the
-legend) switches to memory per CPU (`?color=mpc` to start so).
+## Options
+
+The options panel (click "options", or press **?**) has a switch for each setting; the
+key beside it does the same. Settings are remembered in the browser; the URL parameter
+starts with one set.
+
+| key | | URL |
+|---|---|---|
+| **b** | nodes by how busy they are (on): grey idle, a brighter blue as CPUs fill, gold when every CPU is allocated; in 2D also the used / total figures | `?busy=0` |
+| **c** | job colours by memory per CPU, instead of fit to the node | `?color=mpc` |
+| **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
+| **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
+| **l** | job labels | `?labels=1` |
+| **r** | rotate (3D) | |
+| **h** | hide the panels | |
 
 ## Running it
 
