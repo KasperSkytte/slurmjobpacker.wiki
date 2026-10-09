@@ -33,6 +33,10 @@ one outlined block on the CPU bar: its own jobs, then its unused cores striped (
 node, its free memory too); click it for its details. In 3D only a whole-node reservation
 colours the node, since memory cannot be reserved on its own.
 
+**Show** (top panel) picks one user (any with a job running or waiting) or one account (any
+in the Slurm database): the others' running jobs fade, and only theirs wait in the queue
+and at the nodes. It goes into the URL (`?user=`, `?account=`), so a link shows the same.
+
 ## Options
 
 The options panel (click "options", or press **?**) has a switch for each setting; the
