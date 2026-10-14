@@ -45,7 +45,7 @@ starts with one set.
 
 | key | | URL |
 |---|---|---|
-| **b** | nodes by how busy they are (on): blue when idle, yellow at half, red when every CPU is allocated; in 2D also the used / total figures | `?busy=0` |
+| **b** | nodes by how busy they are (on): blue when idle, yellow at half, red when every CPU is allocated. In 2D the used / total figures are always coloured so | `?busy=0` |
 | **c** | job colours by memory per CPU, instead of fit to the node | `?color=mpc` |
 | **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
 | **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
