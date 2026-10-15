@@ -25,7 +25,7 @@ as fit now (unstarted moves count).
   flex jobs move back;
 - a job is moved at most once per `cooldown_seconds`;
 - the move is recorded in `AdminComment` (`;qos=normal>flex`);
-- not arrays, GPU, pinned or multi-node jobs.
+- each array task on its own; not GPU, pinned or multi-node jobs.
 
 Setup:
 

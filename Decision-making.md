@@ -55,10 +55,11 @@ Table older than `[cadence] policy_max_age` (300 s) or node data older than
 
 For a job that can start now, sjp sets `--nodelist`:
 
-- only single-node jobs with an explicit memory request; not arrays, `--nodelist` (the
-  user chose, unless `user_nodes = "ignore"`), `--gres`, `--exclusive`, held, future
-  `--begin`, or
-  several tasks without `-N 1`; not when the user is at the QOS CPU cap;
+- only single-node jobs with an explicit memory request; not `--nodelist` (the user
+  chose, unless `user_nodes = "ignore"`), `--gres`, `--exclusive`, held, future `--begin`,
+  or several tasks without `-N 1`; not when the user is at the QOS CPU cap;
+- not an array at submission: one node list would hold all its tasks on one node. The
+  array is placed by one task's shape, and each task waiting is then a job of its own;
 - within the highest-`PriorityTier` partition with room;
 - among nodes within `min_gain` (1 CPU of phi) of the best, the closest memory per CPU
   wins;
@@ -98,11 +99,13 @@ cannot start is re-pinned to the node now expected to have room first (`wait_for
 Highest priority first, only as many as fit, so a job whose priority you raise is moved
 first. Jobs the plugin skipped for want of room (`skipped=no room`, or `stale`) are taken
 over the same way once room opens: your rules placed them only as a fallback. Not jobs
-skipped for other reasons, nor jobs on the user's own `--nodelist`.
+skipped for other reasons, nor jobs on the user's own `--nodelist`. Each waiting array task
+is rechecked, moved and pinned on its own (Slurm then gives it a job record of its own);
+a waiting job stays on its node unless room is expected sooner elsewhere.
 
 ## Long waits (`enforce`)
 
 Jobs sjp placed that pend for *Resources* or *Priority* beyond their budget (1 h at
 ≥ 6000 MB/CPU, 4 h otherwise, from eligibility) are widened once to every partition big
-enough (`[starvation] enabled`). Not arrays, GPU, pinned or multi-node jobs, nor jobs
-your own rules placed.
+enough (`[starvation] enabled`); each array task on its own. Not GPU, pinned or
+multi-node jobs, nor jobs your own rules placed.
