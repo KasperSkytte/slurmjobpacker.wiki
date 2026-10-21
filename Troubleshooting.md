@@ -36,7 +36,8 @@ reason.
 3. `idle_fraction` in `/run/sjp/status.json` ≥ `min_idle_share`.
 4. Jobs fit one node's free space.
 5. `global`: ~75 s before a pulse, 5 min between pulses.
-6. `flex`: users without access are named in the log.
+6. `flex`: users without access are named in the log; nothing moves for a user or account
+   whose flex QOS caps are already full.
 
 ## Log not written
 

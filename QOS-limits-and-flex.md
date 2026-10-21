@@ -19,7 +19,9 @@ Raises both caps of the job's QOS to `ceiling` (2×), for everyone, for `pulse_s
 ## mode = "flex"
 
 Moves held jobs to the QOS `flex_qos_name` (`flex`), highest priority first, only as many
-as fit now (unstarted moves count).
+as fit now, and as the flex QOS's own per-user and per-account CPU caps still have room for
+(unstarted moves count). While those are full, jobs stay in their own QOS; raise them
+(`sacctmgr modify qos flex set MaxTRESPU=cpu=...`) and more move within about a minute.
 
 - not started within `flex_revert_after` (60 s) → moved back; after a restart, all pending
   flex jobs move back;
