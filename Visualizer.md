@@ -29,13 +29,12 @@ it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComm
 
 A running job's details show its **utilization vs allocated**: CPU and memory over time as
 shares of what the job was given (dashed: 100%), then its CPU use on average and now, and
-its memory in use and peak, each with a rough verdict, coloured by how little is wasted
-(red: little of the allocation utilized, yellow: half, green: nearly all):
+its memory in use and peak, each with a rough verdict:
 
 | | |
 |---|---|
-| CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized |
-| Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits; above: near its limit |
+| CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized. Coloured from red (little of it utilized) through yellow to green (nearly all) |
+| Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits; above: near its limit. Coloured from red (25% or less) through yellow to green (90% or more) |
 
 The top panel's CPU and memory bars show the same for all running jobs together: of what
 is allocated, the part utilized is green and the part unused red; the row *Utilization*
