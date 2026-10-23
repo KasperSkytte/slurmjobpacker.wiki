@@ -38,7 +38,8 @@ its memory in use and peak, each with a rough verdict:
 
 The top panel's CPU and memory bars show the same for all running jobs together: of what
 is allocated, the part utilized is green and the part unused red; the row *Utilization*
-gives the numbers.
+gives the numbers. The panel always counts the whole cluster, whatever is shown or picked.
+On a cluster with GPUs it has a GPUs row too: GPUs allocated, as GPU use is not measured.
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
 0: off). It keeps every sample of a job while the job runs, in `--usage-file`
@@ -48,6 +49,20 @@ the history is kept in memory only. It needs job accounting
 (`JobAcctGatherType` other than `jobacct_gather/none`) and must be allowed to read other
 users' jobs: run it as `SlurmUser` (as the service does), root or a Slurm operator. With
 `ConstrainCores=yes`, a job's CPU use stays at or below 100% however many threads it runs.
+
+## Other partitions and GPUs
+
+Partitions sjp does not place jobs in (an interactive partition, GPU nodes, anything left
+out by `[topology]`) are shown after sjp's own, with a dashed outline and marked *not
+managed by slurmjobpacker*, with their running and waiting jobs. sjp still places nothing
+there. Press **o** to hide them.
+
+A node with GPUs has a **GPU lane** next to its CPUs and memory: in 2D a third bar under
+the memory bar, one cell per GPU, joined to each job by the same bands; in 3D a flat strip
+beside the node, one lane per GPU, where a job's GPUs run as deep as its time limit. GPUs
+are counted from the node's `CfgTRES` (or `Gres`) and a job's `gres/gpu`; which GPU a job
+holds is not known from `squeue`, so they are filled in job order. A GPU node is as busy
+as the scarcer of its CPUs and its GPUs. A waiting job's GPUs are listed in its details.
 
 ## Nodes, reservations and filters
 
@@ -78,6 +93,7 @@ starts with one set.
 | **e** | job colours by CPU efficiency: red when a job's CPUs are idle, green when busy (on average); grey until measured, and while waiting | `?color=cpu` |
 | **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
 | **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
+| **o** | partitions not managed by slurmjobpacker (on) | `?others=0` |
 | **l** | job labels | `?labels=1` |
 | **r** | rotate (3D) | |
 | **h** | hide the panels | |
@@ -89,8 +105,8 @@ cd /opt/slurmjobpacker && python3 -m sjp.viz -c /etc/sjp/sjp.toml
 ```
 
 Serves `http://127.0.0.1:8650`, reads Slurm every 5 s (`--interval`) and jobs' usage every
-60 s (`--usage-interval`), read-only. Shows the
-nodes sjp places jobs on (`[topology]`). Localhost only by default, since the page shows
+60 s (`--usage-interval`), read-only. Shows every node, those sjp places jobs on
+(`[topology]`) first. Localhost only by default, since the page shows
 users and job names:
 
 ```sh
@@ -108,7 +124,9 @@ Ansible: `sjp_viz_enabled: true` (`sjp_viz_usage_interval: 60`).
 
 ## Demo and videos
 
-`python3 -m sjp.viz --demo`: simulated cluster (3 slim + 3 fat nodes, `--slim`/`--fat`),
+`python3 -m sjp.viz --demo`: simulated cluster (3 slim + 3 fat nodes, `--slim`/`--fat`;
+`--interactive 1` and `--gpu 1` add an interactive node and a node with 4 GPUs, which sjp
+does not manage and whose jobs fill them first come, first served),
 900× speed (`--speed`), jobs placed as sjp would, half of those waiting pinned to the node
 expected to have room first (`--pinned`), with made-up job utilization. No Slurm needed.
 
