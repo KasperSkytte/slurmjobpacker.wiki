@@ -41,8 +41,10 @@ node's memory per CPU.
 2. looks the job up and drops partitions too small for it, and drops the job's own
    `--nodelist`/`--exclude`; with `[policy] user_nodes = "follow"`, considers only those
    nodes instead, and partitions holding them (each holding every `--nodelist` node);
-3. if no node in them has the CPUs and memory free now: returns `false, "no room"`, or
-   with `always_place` uses the partitions the job's shape fits best on an empty cluster
+3. if no node in them has the CPUs and memory free now: uses any partition that can hold
+   the job and has room for it now (the table is chosen for each bucket's typical shape,
+   which can be far from the job's own); if none has: returns `false, "no room"`, or with
+   `always_place` uses the partitions the job's shape fits best on an empty cluster
    (marked `room=no`);
 4. sets partitions, and the node for a pin;
 5. writes `AdminComment`, returns `true`. A job it skips gets `sjp:skipped=<reason>`.
@@ -93,7 +95,8 @@ the job is past its `[starvation]` budget (then widened as usual).
 Jobs that start, end or are cancelled change what fits where, so a choice made at
 submission goes stale. Every minute (`[recheck] interval`) sjp chooses again for each pending
 job it placed (*None*, *Resources*, *Priority* or waiting on its pinned node) and moves it
-if the choice changed and a node there has room, dropping any wait pin. A job that still
+if the choice changed and a node there has room, or if no node there has room but one in
+another partition that can hold the job has, dropping any wait pin. A job that still
 cannot start is re-pinned to the node now expected to have room first (`wait_for_room`).
 Highest priority first, only as many as fit, so a job whose priority you raise is moved
 first. Jobs the plugin skipped for want of room (`skipped=no room`, or `stale`) are taken
