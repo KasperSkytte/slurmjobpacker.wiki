@@ -41,7 +41,10 @@ is allocated, the part utilized is green and the part unused red; the row *Utili
 gives the numbers.
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
-0: off) and keeps the history in memory from when it started. It needs job accounting
+0: off). It keeps every sample of a job while the job runs, in `--usage-file`
+(`/var/lib/sjp-viz/usage.jsonl`, the service's `StateDirectory`), so the history outlives a
+restart; once a day the jobs that ended are dropped from it. If that file can't be written,
+the history is kept in memory only. It needs job accounting
 (`JobAcctGatherType` other than `jobacct_gather/none`) and must be allowed to read other
 users' jobs: run it as `SlurmUser` (as the service does), root or a Slurm operator. With
 `ConstrainCores=yes`, a job's CPU use stays at or below 100% however many threads it runs.
