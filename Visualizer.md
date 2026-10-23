@@ -23,6 +23,27 @@ waiting for one node (sjp's pins, or `--nodelist`) are drawn at that node: in 2D
 right of its card, in 3D as tiles in front of it (the top 10 per node). A job's details (click
 it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
+## Job utilization
+
+<img src="images/job-details.png" width="290" alt="A running job's details with its utilization graph">
+
+A running job's details show its **utilization vs allocated**: CPU and memory over time as
+shares of what the job was given (dashed: 100%), then its CPU use on average and now, and
+its memory in use and peak, each with a rough verdict:
+
+| | |
+|---|---|
+| CPU | average under 25%: mostly idle; under 60%: partly used; else well used |
+| Memory | peak under 25%: far less than allocated; over 95%: near its limit; else fits |
+
+sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
+0: off) and keeps the history in memory from when it started. It needs job accounting
+(`JobAcctGatherType` other than `jobacct_gather/none`) and must be allowed to read other
+users' jobs: run it as `SlurmUser` (as the service does), root or a Slurm operator. With
+`ConstrainCores=yes`, a job's CPU use stays at or below 100% however many threads it runs.
+
+## Nodes, reservations and filters
+
 A node that takes no jobs is red, with what keeps jobs off it in the middle (`DOWN`,
 `DRAIN`, `NOT_RESPONDING`, `MAINTENANCE`, `INVALID_REG`, `REBOOT_ISSUED`, `FAIL`, ...) and
 the reason an admin gave. sjp places no jobs there.
@@ -59,7 +80,8 @@ starts with one set.
 cd /opt/slurmjobpacker && python3 -m sjp.viz -c /etc/sjp/sjp.toml
 ```
 
-Serves `http://127.0.0.1:8650`, reads Slurm every 5 s (`--interval`), read-only. Shows the
+Serves `http://127.0.0.1:8650`, reads Slurm every 5 s (`--interval`) and jobs' usage every
+60 s (`--usage-interval`), read-only. Shows the
 nodes sjp places jobs on (`[topology]`). Localhost only by default, since the page shows
 users and job names:
 
@@ -74,13 +96,13 @@ sudo cp systemd/sjp-viz.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now sjp-viz
 ```
 
-Ansible: `sjp_viz_enabled: true`.
+Ansible: `sjp_viz_enabled: true` (`sjp_viz_usage_interval: 60`).
 
 ## Demo and videos
 
 `python3 -m sjp.viz --demo`: simulated cluster (3 slim + 3 fat nodes, `--slim`/`--fat`),
 900× speed (`--speed`), jobs placed as sjp would, half of those waiting pinned to the node
-expected to have room first (`--pinned`). No Slurm needed.
+expected to have room first (`--pinned`), with made-up job utilization. No Slurm needed.
 
 `tools/record_demo.py` records it frame by frame:
 
