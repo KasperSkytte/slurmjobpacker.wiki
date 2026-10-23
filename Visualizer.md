@@ -37,9 +37,9 @@ its memory in use and peak, each with a rough verdict, coloured by how little is
 | CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized |
 | Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits; above: near its limit |
 
-The top panel's CPU and memory bars show the same for all running jobs together: within
-what is allocated (light), the share utilized, in the same colours, and the row
-*Utilization* gives the numbers.
+The top panel's CPU and memory bars show the same for all running jobs together: of what
+is allocated, the part utilized is green and the part unused red; the row *Utilization*
+gives the numbers.
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
 0: off) and keeps the history in memory from when it started. It needs job accounting
