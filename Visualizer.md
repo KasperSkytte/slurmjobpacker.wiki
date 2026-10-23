@@ -29,12 +29,13 @@ it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComm
 
 A running job's details show its **utilization vs allocated**: CPU and memory over time as
 shares of what the job was given (dashed: 100%), then its CPU use on average and now, and
-its memory in use and peak, each with a rough verdict:
+its memory in use and peak, each with a rough verdict, coloured on the node utilization
+scale (blue: little of it utilized, yellow: half, red: all):
 
 | | |
 |---|---|
-| CPU | average under 25%: mostly idle; under 60%: partly used; else well used |
-| Memory | peak under 25%: far less than allocated; over 95%: near its limit; else fits |
+| CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized |
+| Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits; above: near its limit |
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
 0: off) and keeps the history in memory from when it started. It needs job accounting
