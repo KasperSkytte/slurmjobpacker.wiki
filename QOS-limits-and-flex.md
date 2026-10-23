@@ -27,7 +27,9 @@ as fit now, and as the flex QOS's own per-user and per-account CPU caps still ha
   flex jobs move back;
 - a job is moved at most once per `cooldown_seconds`;
 - the move is recorded in `AdminComment` (`;qos=normal>flex`);
-- each array task on its own; not GPU, pinned or multi-node jobs.
+- a job sjp pinned to a node may move to any node of sjp's choice; the pin goes with the move;
+- each array task on its own; not GPU or multi-node jobs, nor a user's own `--nodelist` with
+  `user_nodes = "follow"`.
 
 Setup:
 

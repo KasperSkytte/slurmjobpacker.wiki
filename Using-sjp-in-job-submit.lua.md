@@ -36,8 +36,8 @@ job to your rules (only its `AdminComment` says why: `sjp:skipped=<reason>`, if 
 | `"gpu"` | GPUs requested |
 | `"reservation"` | in a reservation |
 | `"constraint"` | `--constraint`: the user asks for particular hardware |
-| `"no usable node in --nodelist"` | the `--nodelist` nodes are down or not in sjp's partitions |
-| `"no partition holds those nodes"` | no partition holds every `--nodelist` node |
+| `"no usable node in --nodelist"` | `user_nodes = "follow"`: the `--nodelist` nodes are down or not in sjp's partitions |
+| `"no partition holds those nodes"` | `user_nodes = "follow"`: no partition holds every `--nodelist` node |
 | `"multi-node"` | `-N 2` or more |
 | `"no memory"` | `--mem=0` |
 | `"error"` | see the `slurmctld` log |
@@ -47,8 +47,9 @@ local placed, why = sjp.place(job_desc, submit_uid)
 ```
 
 When placed: sets `partition`, `req_nodes` (pins) and `admin_comment` (if empty). A job's
-own partition is replaced. Its `--nodelist` and `--exclude` are kept and sjp chooses among
-those nodes, or with `[policy] user_nodes = "ignore"` they are dropped.
+own partition, `--nodelist` and `--exclude` are replaced; users ask for hardware with
+`--constraint`. With `[policy] user_nodes = "follow"` the node lists are kept and sjp
+chooses among those nodes.
 
 ## Settings
 

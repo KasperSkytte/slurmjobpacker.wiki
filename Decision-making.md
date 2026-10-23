@@ -38,10 +38,9 @@ node's memory per CPU.
 `sjp.place()`:
 
 1. skips interactive, GPU, reservation, `--constraint`, multi-node and `--mem=0` jobs;
-2. looks the job up and drops partitions too small for it; for a job asking for nodes
-   (`--nodelist`, `--exclude`), considers only those nodes, and partitions holding them
-   (each holding every `--nodelist` node), or with `[policy] user_nodes = "ignore"`
-   drops the request;
+2. looks the job up and drops partitions too small for it, and drops the job's own
+   `--nodelist`/`--exclude`; with `[policy] user_nodes = "follow"`, considers only those
+   nodes instead, and partitions holding them (each holding every `--nodelist` node);
 3. if no node in them has the CPUs and memory free now: returns `false, "no room"`, or
    with `always_place` uses the partitions the job's shape fits best on an empty cluster
    (marked `room=no`);
@@ -55,8 +54,8 @@ Table older than `[cadence] policy_max_age` (300 s) or node data older than
 
 For a job that can start now, sjp sets `--nodelist`:
 
-- only single-node jobs with an explicit memory request; not `--nodelist` (the user
-  chose, unless `user_nodes = "ignore"`), `--gres`, `--exclusive`, held, future `--begin`,
+- only single-node jobs with an explicit memory request; not `--nodelist` (with
+  `user_nodes = "follow"`: the user chose), `--gres`, `--exclusive`, held, future `--begin`,
   or several tasks without `-N 1`; not when the user is at the QOS CPU cap;
 - not an array at submission: one node list would hold all its tasks on one node. The
   array is placed by one task's shape, and each task waiting is then a job of its own;
@@ -99,7 +98,8 @@ cannot start is re-pinned to the node now expected to have room first (`wait_for
 Highest priority first, only as many as fit, so a job whose priority you raise is moved
 first. Jobs the plugin skipped for want of room (`skipped=no room`, or `stale`) are taken
 over the same way once room opens: your rules placed them only as a fallback. Not jobs
-skipped for other reasons, nor jobs on the user's own `--nodelist`. Each waiting array task
+skipped for other reasons. A job's own `--nodelist` is dropped with the move, or with
+`user_nodes = "follow"` the job is left there. Each waiting array task
 is rechecked, moved and pinned on its own (Slurm then gives it a job record of its own);
 a waiting job stays on its node unless room is expected sooner elsewhere.
 

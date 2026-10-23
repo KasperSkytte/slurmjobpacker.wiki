@@ -51,7 +51,7 @@ sjp: uid=1000 name='wrap' -> fat1,slim1 (v1 b2,2,1): job 4 CPUs x 8192 MB (2048 
 |---|---|
 | `/var/log/sjp/sjp.log` | readable: jobs seen, actions (with command and reason), errors |
 | `/var/log/sjp/decisions.jsonl` | same as JSON: `start`, `stop`, `preflight`, `placement`, `action`, `policy`, `limits`, `error` |
-| `/run/sjp/status.json` | current idle share, pending and capped jobs, pulse state |
+| `/run/sjp/status.json` | current idle share, pending and capped jobs, pulse state, errors (until the next read that works) |
 
 ```sh
 python3 -m sjp.report /var/log/sjp/decisions.jsonl --summary

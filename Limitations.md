@@ -2,7 +2,7 @@
 
 - **Single-node batch jobs only.** Multi-node, interactive, GPU, `--constraint` and
   reservation jobs are left to your rules.
-- **Pins only for plain jobs** (one node, explicit memory, starts now; not `--nodelist`,
+- **Pins only for plain jobs** (one node, explicit memory, starts now; not `--nodelist` with `user_nodes = "follow"`,
   `--exclusive`, held, or several tasks without `-N 1`). An array is not pinned at
   submission, only its tasks later, each on its own.
 - **"Room" = free now,** not "starts next": higher-priority jobs may go first. Without
