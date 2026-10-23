@@ -34,7 +34,7 @@ its memory in use and peak, each with a rough verdict:
 | | |
 |---|---|
 | CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized. Coloured from red (little of it utilized) through yellow to green (nearly all) |
-| Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits; above: near its limit. Coloured from red (25% or less) through yellow to green (90% or more) |
+| Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits well; above: near its limit. Coloured from red (25% or less) through yellow to green (90% or more) |
 
 The top panel's CPU and memory bars show the same for all running jobs together: of what
 is allocated, the part utilized is green and the part unused red; the row *Utilization*
@@ -75,6 +75,7 @@ starts with one set.
 |---|---|---|
 | **b** | nodes by how busy they are (on): blue when idle, yellow at half, red when every CPU is allocated. In 2D the used / total figures are always coloured so | `?busy=0` |
 | **c** | job colours by memory per CPU, instead of fit to the node | `?color=mpc` |
+| **e** | job colours by CPU efficiency: red when a job's CPUs are idle, green when busy (on average); grey until measured, and while waiting | `?color=cpu` |
 | **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
 | **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
 | **l** | job labels | `?labels=1` |
