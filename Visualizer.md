@@ -29,8 +29,8 @@ it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComm
 
 A running job's details show its **utilization vs allocated**: CPU and memory over time as
 shares of what the job was given (dashed: 100%), then its CPU use on average and now, and
-its memory in use and peak, each with a rough verdict, coloured on the node utilization
-scale (blue: little of it utilized, yellow: half, red: all):
+its memory in use and peak, each with a rough verdict, coloured by how little is wasted
+(red: little of the allocation utilized, yellow: half, green: nearly all):
 
 | | |
 |---|---|
