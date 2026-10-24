@@ -28,6 +28,13 @@ node has room…`, `about equally good`, `pinning is off`).
 Higher-priority jobs took the node within 60 s. Each release is logged with the pending
 reason.
 
+## A job waits although there is room
+
+`grep "job <id>" /var/log/sjp/sjp.log`: every recheck (60 s) logs, when it changes, why sjp
+leaves a pending job as it is (`still waiting for <node>…`, `no node in … has room…`,
+`held by QOSMaxCpuPerUserLimit; not moved to QOS flex: …`). Free CPUs *and* memory per node:
+`scontrol -o show node` (`CPUTot - CPUAlloc`, `RealMemory - MemSpecLimit - AllocMem`).
+
 ## Capped jobs not helped
 
 1. `squeue -h -t PD -o "%r" | sort | uniq -c`: only `QOSMaxCpuPerUserLimit` and

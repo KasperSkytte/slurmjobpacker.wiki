@@ -25,7 +25,12 @@ as fit now, and as the flex QOS's own per-user and per-account CPU caps still ha
 
 - not started within `flex_revert_after` (60 s) → moved back; after a restart, all pending
   flex jobs move back;
-- a job is moved at most once per `cooldown_seconds`;
+- moved back, it is tried again after `flex_retry_after` (60 s), for as long as it is held;
+- a job held by a cap that sjp had pinned to wait for room loses that pin at the next
+  recheck: it is back in its partitions, so it can go wherever there is room;
+- why a held job is not moved (flex QOS full for the user or account, no node with room,
+  too little of the cluster idle) is in `sjp.log` as a `job N: held by …` line, logged
+  when it changes;
 - the move is recorded in `AdminComment` (`;qos=normal>flex`);
 - a job sjp pinned to a node may move to any node of sjp's choice; the pin goes with the move;
 - each array task on its own; not GPU or multi-node jobs, nor a user's own `--nodelist` with

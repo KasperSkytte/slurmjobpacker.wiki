@@ -72,7 +72,7 @@ See [[Decision making]].
 
 | setting | default | |
 |---|---|---|
-| `interval` | `60` | Seconds between rechecks of sjp's pending jobs (and those it skipped for want of room): each is placed again against the cluster as it is now, and moved if the choice changed and a node there has room; with `wait_for_room`, re-pinned to the node now expected to have room first. `enforce` only; `0` = off |
+| `interval` | `60` | Seconds between rechecks of sjp's pending jobs (and those it skipped for want of room): each is placed again against the cluster as it is now, and moved if the choice changed and a node there has room; with `wait_for_room`, re-pinned to the node now expected to have room first. A job held by a QOS or association limit loses a pin sjp gave it to wait for room. Why a job is left as it is goes to the log when it changes. `enforce` only; `0` = off |
 
 ## [limits]
 
@@ -88,9 +88,10 @@ See [[QOS limits and flex]].
 | `lower_below` | `0.10` | `global`: end a pulse early when the idle share falls below this |
 | `hysteresis` | `5` | `global`: consecutive checks that must meet the conditions before a pulse |
 | `pulse_seconds` | `60.0` | `global`: how long the caps stay raised |
-| `cooldown_seconds` | `300.0` | `global`: minimum time at base between pulses. `flex`: minimum time between moves of one job |
+| `cooldown_seconds` | `300.0` | `global`: minimum time at base between pulses |
 | `flex_qos_name` | `"flex"` | `flex`: the QOS held jobs move to; create it and allow it for users first |
 | `flex_revert_after` | `60.0` | `flex`: seconds a moved job may stay pending before it moves back |
+| `flex_retry_after` | `60.0` | `flex`: seconds after a job moved back before it is tried again |
 
 ## Command line
 
