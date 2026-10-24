@@ -122,6 +122,24 @@ sudo systemctl daemon-reload && sudo systemctl enable --now sjp-viz
 
 Ansible: `sjp_viz_enabled: true` (`sjp_viz_usage_interval: 60`).
 
+### Without the packer
+
+sjp-viz needs nothing of slurmjobpacker but the checkout: not `sjpd`, `job_submit.lua` or
+`sjp.toml` (without one it uses the defaults). It needs the Slurm commands (`scontrol`,
+`squeue`, `sstat`) on the host it runs on, and, for jobs' utilization, to read every user's
+jobs: run it as `SlurmUser`, root or a Slurm operator. Start it with `--no-packer`: every
+partition is then shown alike, none set apart as not managed by slurmjobpacker, the **o**
+option goes, and it skips reading jobs' `AdminComment` (where only sjp's marks are).
+
+```sh
+git clone https://github.com/KasperSkytte/slurmjobpacker /opt/slurmjobpacker
+cd /opt/slurmjobpacker && python3 -m sjp.viz --no-packer
+```
+
+As a service, add `--no-packer` to `ExecStart` in `systemd/sjp-viz.service` before
+installing it. Ansible: `sjp_packer_enabled: false` and `sjp_viz_enabled: true` install only
+the checkout, `sjp.toml` and sjp-viz, and stop an `sjpd` from before.
+
 ## Demo and videos
 
 `python3 -m sjp.viz --demo`: simulated cluster (3 slim + 3 fat nodes, `--slim`/`--fat`;
