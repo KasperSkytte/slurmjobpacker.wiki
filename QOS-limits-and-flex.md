@@ -23,9 +23,11 @@ as fit now, and as the flex QOS's own per-user and per-account CPU caps still ha
 (unstarted moves count). While those are full, jobs stay in their own QOS; raise them
 (`sacctmgr modify qos flex set MaxTRESPU=cpu=...`) and more move within about a minute.
 
-- not started within `flex_revert_after` (60 s) → moved back; after a restart, all pending
+- not started within `flex_revert_after` (60 s), and Slurm has tried it in the flex QOS
+  (`LastSchedEval` after the move; at most `[recheck] settle_max`) → moved back; after a restart, all pending
   flex jobs move back;
-- moved back, it is tried again after `flex_retry_after` (60 s), for as long as it is held;
+- moved back, it is tried again after `flex_retry_after` (60 s), once Slurm has seen it back
+  in its own QOS, for as long as it is held;
 - a job held by a cap that sjp had pinned to wait for room loses that pin at the next
   recheck: it is back in its partitions, so it can go wherever there is room;
 - why a held job is not moved (flex QOS full for the user or account, no node with room,
