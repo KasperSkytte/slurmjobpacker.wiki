@@ -18,7 +18,8 @@ CPU. Drag to turn, right-drag to move, click a job.
 The same in CPUs and memory only, as a pair of bars per node: free on the left, used /
 total on the right, the free memory per CPU in between.
 
-Waiting jobs are in `squeue`'s order (priority, then job ID), the top 50 of them. Jobs
+Running jobs on a node are in the order they started, the oldest first. Waiting jobs are in
+`squeue`'s order (priority, then job ID), the top 50 of them. Jobs
 waiting for one node (sjp's pins, or `--nodelist`) are drawn at that node: in 2D in a column
 right of its card, in 3D as tiles in front of it (the top 10 per node). A job's details (click
 it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
