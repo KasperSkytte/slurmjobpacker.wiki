@@ -73,7 +73,7 @@ See [[Decision making]].
 | setting | default | |
 |---|---|---|
 | `interval` | `60` | Seconds between rechecks of sjp's pending jobs (and those it skipped for want of room): each is placed again against the cluster as it is now, and moved if the choice changed and a node there has room; with `wait_for_room`, re-pinned to the node now expected to have room first. A job held by a QOS or association limit loses a pin sjp gave it to wait for room. Why a job is left as it is goes to the log when it changes. `enforce` only; `0` = off |
-| `settle_max` | `600` | After sjpd changes a job (partitions, pin, QOS) it leaves it alone until Slurm's scheduler has looked at it again (`LastSchedEval`), at most this many seconds: a change is never redone or undone before Slurm could act on it |
+| `settle_max` | `600` | After sjpd changes a job (partitions, pin, QOS) it leaves it alone until Slurm's scheduler has looked at it again (`LastSchedEval`), at most this many seconds: a change is never redone or undone before Slurm could act on it. The same bound applies to a pinned job whose node has room: it keeps the pin until then |
 
 ## [limits]
 
