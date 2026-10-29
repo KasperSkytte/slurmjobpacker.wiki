@@ -24,6 +24,10 @@ AdminComment=sjp:pin=node01;from=slim1,slim2;job=4c,16G,4.0G/c;free=60c,293G,4.9
 | `eta=` | pinned to wait for room (`wait_for_room`): time until the node was expected to have it |
 | `qos=` | `normal>flex`: moved to the flex QOS (kept after moving back) |
 
+sjp owns the partitions and node of a pending job with these marks: change them by hand
+and the next recheck may undo it. To place a job yourself, clear its marks first:
+`scontrol update job=<id> admincomment=`. sjp then leaves its placement alone.
+
 `sjpd` relies on these marks: it only releases its own pins, moves and widens jobs sjp placed
 (or skipped for want of room), and
 moves flex jobs back to the recorded QOS.

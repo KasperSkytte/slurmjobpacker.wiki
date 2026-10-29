@@ -94,13 +94,14 @@ the job is past its `[starvation]` budget (then widened as usual).
 
 Jobs that start, end or are cancelled change what fits where, so a choice made at
 submission goes stale. Every minute (`[recheck] interval`) sjp chooses again for each pending
-job it placed (*None*, *Resources*, *Priority* or waiting on its pinned node) and moves it
+job it placed, whatever its pending reason unless a usage limit holds it, and moves it
 if the choice changed and a node there has room, or if no node there has room but one in
 another partition that can hold the job has, dropping any wait pin. A job whose pinned
 node has room for it keeps its pin until Slurm has looked at it once (or `settle_max` has
 passed); if it still waits, Slurm holds that room for another job, and the job is moved
 like any other. A job that still cannot start is re-pinned to the node now expected to
-have room first (`wait_for_room`). Highest priority first, then the lowest job ID, only as
+have room first (`wait_for_room`), or released if its node went away and none other is
+expected to have room. Highest priority first, then the lowest job ID, only as
 many as fit, so a job whose priority you raise is moved first, and of jobs alike the same
 one gets the room every time. Jobs the plugin skipped for want of room (`skipped=no room`,
 or `stale`) are taken over the same way once room opens: your rules placed them only as a fallback. Not jobs
@@ -111,7 +112,7 @@ a waiting job stays on its node unless room is expected sooner elsewhere.
 
 ## Long waits (`enforce`)
 
-Jobs sjp placed that pend for *Resources* or *Priority* beyond their budget (1 h at
+Jobs sjp placed that pend, not held by a usage limit, beyond their budget (1 h at
 ≥ 6000 MB/CPU, 4 h otherwise, from eligibility) are widened once to every partition big
 enough (`[starvation] enabled`); each array task on its own. Not GPU, pinned or
 multi-node jobs, nor jobs your own rules placed.

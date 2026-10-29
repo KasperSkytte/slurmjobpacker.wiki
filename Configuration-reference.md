@@ -65,7 +65,7 @@ See [[Decision making]].
 | setting | default | |
 |---|---|---|
 | `enabled` | `true` | Widen jobs sjp placed that pend too long to every partition that can hold them; once per job, `enforce` only |
-| `budget_hours` | `{fat = 1.0, slim = 4.0}` | Hours pending for *Resources*/*Priority* (since eligible) before widening |
+| `budget_hours` | `{fat = 1.0, slim = 4.0}` | Hours pending (since eligible, not held by a usage limit) before widening |
 | `fat_ratio_threshold` | `6000` | MB/CPU at which a job counts as fat |
 
 ## [recheck]
