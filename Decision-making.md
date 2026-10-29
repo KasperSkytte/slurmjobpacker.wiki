@@ -100,8 +100,8 @@ another partition that can hold the job has, dropping any wait pin. A job whose 
 node has room for it keeps its pin until Slurm has looked at it once (or `settle_max` has
 passed); if it still waits, Slurm holds that room for another job, and the job is moved
 like any other. A job that still cannot start is re-pinned to the node now expected to
-have room first (`wait_for_room`), or released if its node went away and none other is
-expected to have room. Highest priority first, then the lowest job ID, only as
+have room first (`wait_for_room`), or released to its partitions if no node is expected to
+have room (its node went away, or reservations start before its time limit would end). Highest priority first, then the lowest job ID, only as
 many as fit, so a job whose priority you raise is moved first, and of jobs alike the same
 one gets the room every time. Jobs the plugin skipped for want of room (`skipped=no room`,
 or `stale`) are taken over the same way once room opens: your rules placed them only as a fallback. Not jobs
