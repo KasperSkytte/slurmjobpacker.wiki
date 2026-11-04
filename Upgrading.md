@@ -6,7 +6,7 @@ See the [changelog](https://github.com/KasperSkytte/slurmjobpacker/blob/main/CHA
 cd /opt/slurmjobpacker
 sudo git fetch --tags && sudo git checkout vX.Y.Z
 python3 tests/test_policy.py          # ALL PASS
-sudo systemctl restart sjpd           # and sjp-viz, if used
+sudo python3 -m sjp.install          # updates the units, restarts sjpd and sjp-viz
 scontrol reconfigure                  # loads the new sjp.lua
 ```
 

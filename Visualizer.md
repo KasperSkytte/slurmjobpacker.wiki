@@ -117,11 +117,10 @@ ssh -L 8650:localhost:8650 <controller>      # then open http://localhost:8650
 As a service:
 
 ```sh
-sudo cp systemd/sjp-viz.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now sjp-viz
+sudo python3 -m sjp.install           # with sjpd; --viz-bind, --viz-port to change 127.0.0.1:8650
 ```
 
-Ansible: `sjp_viz_enabled: true` (`sjp_viz_usage_interval: 60`).
+Ansible: on by default (`sjp_viz_enabled: false` leaves it out; `sjp_viz_usage_interval: 60`).
 
 ### Without the packer
 
@@ -137,9 +136,9 @@ git clone https://github.com/KasperSkytte/slurmjobpacker /opt/slurmjobpacker
 cd /opt/slurmjobpacker && python3 -m sjp.viz --no-packer
 ```
 
-As a service, add `--no-packer` to `ExecStart` in `systemd/sjp-viz.service` before
-installing it. Ansible: `sjp_packer_enabled: false` and `sjp_viz_enabled: true` install only
-the checkout, `sjp.toml` and sjp-viz, and stop an `sjpd` from before.
+As a service: `sudo python3 -m sjp.install --no-packer` (it also stops and removes an
+`sjpd` from before). Ansible: `sjp_packer_enabled: false` installs only
+the checkout, `sjp.toml` and sjp-viz, and stops an `sjpd` from before.
 
 ## Demo and videos
 

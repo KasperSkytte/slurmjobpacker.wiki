@@ -57,6 +57,10 @@ sjp: uid=1000 name='wrap' -> fat1,slim1 (v1 b2,2,1): job 4 CPUs x 8192 MB (2048 
 | `/var/log/sjp/decisions.jsonl` | same as JSON: `start`, `stop`, `preflight`, `placement`, `action`, `policy`, `limits`, `error` |
 | `/run/sjp/status.json` | current idle share, pending and capped jobs, pulse state, errors (until the next read that works) |
 
+Both logs grow with every job. `/etc/logrotate.d/sjp` (installed by `sjp.install` and the
+Ansible role) rotates them daily and keeps 30, compressed; sjpd writes to the new file
+without a restart. Older records: `zcat -f /var/log/sjp/decisions.jsonl.*`.
+
 ```sh
 python3 -m sjp.report /var/log/sjp/decisions.jsonl --summary
 python3 -m sjp.report /var/log/sjp/decisions.jsonl --only different,excluded
