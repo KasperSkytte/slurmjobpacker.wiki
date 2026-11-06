@@ -89,13 +89,14 @@ starts with one set.
 
 | key | | URL |
 |---|---|---|
-| **b** | nodes by how busy they are (on): blue when idle, yellow at half, red when every CPU is allocated. In 2D the used / total figures are always coloured so | `?busy=0` |
+| **b** | nodes by how busy they are: blue when idle, yellow at half, red when every CPU is allocated. In 2D the used / total figures are always coloured so | `?busy=1` |
 | **c** | job colours by memory per CPU, instead of fit to the node | `?color=mpc` |
 | **e** | job colours by CPU efficiency: red when a job's CPUs are idle, green when busy (on average); grey until measured, and while waiting | `?color=cpu` |
-| **p** | jobs waiting for one node at that node (on), instead of in the queue | `?pinned=queue` |
+| **p** | show job node pins at each node (on): jobs waiting for one node beside it, instead of in the queue | `?pinned=queue` |
 | **a** | all waiting jobs, instead of the top 50 in the queue and 10 per node | `?waiting=all` |
+| **q** | queue on the right of the nodes, jobs moving left into them (2D, wide screens) | `?queue=right` |
 | **o** | partitions not managed by slurmjobpacker (on) | `?others=0` |
-| **l** | job labels | `?labels=1` |
+| **l** | job labels (on) | `?labels=0` |
 | **r** | rotate (3D) | |
 | **h** | hide the panels | |
 
