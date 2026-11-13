@@ -28,7 +28,7 @@ it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComm
 
 <img src="images/job-details.png" width="290" alt="A running job's details with its utilization graph">
 
-A running job's details show its **utilization vs allocated**: CPU and memory over time as
+A running job's details show its **Job utilization**: CPU and memory over time as
 shares of what the job was given (dashed: 100%), then its CPU use on average and now, and
 its memory in use and peak, each with a rough verdict:
 
@@ -36,11 +36,12 @@ its memory in use and peak, each with a rough verdict:
 |---|---|
 | CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized. Coloured from red (little of it utilized) through yellow to green (nearly all) |
 | Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits well; above: near its limit. Coloured from red (25% or less) through yellow to green (90% or more) |
+| GPU | where Slurm measures GPUs (below): a second graph, *GPU utilization*: how busy its GPUs are and their memory in use, as shares of the GPUs it was given. Below it, GPU use on average and now, with the same verdict as CPU, and GPU memory in use and peak. Slurm does not report how much memory a GPU has: set it per GPU type in `sjp.toml`, `[viz] gpu_memory = { a100 = 80 }` (GB, the type as in the node's `Gres`); for types not set, GPU memory is shown in GB on a scale of its own |
 
 The top panel's CPU and memory bars show the same for all running jobs together: of what
 is allocated, the part utilized is green and the part unused red; the row *Utilization*
 gives the numbers. The panel always counts the whole cluster, whatever is shown or picked.
-On a cluster with GPUs it has a GPUs row too: GPUs allocated, as GPU use is not measured.
+On a cluster with GPUs it has a GPUs row too: GPUs allocated.
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
 0: off). It keeps every sample of a job while the job runs, in `--usage-file`
@@ -50,6 +51,12 @@ the history is kept in memory only. It needs job accounting
 (`JobAcctGatherType` other than `jobacct_gather/none`) and must be allowed to read other
 users' jobs: run it as `SlurmUser` (as the service does), root or a Slurm operator. With
 `ConstrainCores=yes`, a job's CPU use stays at or below 100% however many threads it runs.
+
+GPU use is read with the same `sstat` call, where Slurm measures it: `gres/gpu` in
+`AccountingStorageTRES` (which adds `gres/gpuutil` and `gres/gpumem`), and on the GPU nodes a
+GPU plugin that reads them, such as `AutoDetect=nvml` in `gres.conf` (NVIDIA; `rsmi` for
+AMD). Check with `sstat -a -j <gpu job> -o TRESUsageInTot`: it lists `gres/gpuutil=`. GPU use
+is a reading at each sample, so short bursts between samples are missed.
 
 ## Other partitions and GPUs
 

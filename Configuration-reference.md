@@ -94,6 +94,14 @@ See [[QOS limits and flex]].
 | `flex_revert_after` | `60.0` | `flex`: seconds a moved job may stay pending before it moves back, once Slurm has tried it in the flex QOS |
 | `flex_retry_after` | `60.0` | `flex`: seconds after a job moved back before it is tried again |
 
+## [viz]
+
+For sjp-viz ([[Visualizer]]).
+
+| setting | default | |
+|---|---|---|
+| `gpu_memory` | `{}` | GB of memory per GPU, by the GPU type in a node's `Gres` (`gpu:a100:4` → `a100 = 80`). sjp-viz shows a job's GPU memory as a share of it; Slurm does not report it. Types not listed: GPU memory in GB only |
+
 ## Command line
 
 ```
