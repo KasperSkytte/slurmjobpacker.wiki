@@ -36,12 +36,13 @@ its memory in use and peak, each with a rough verdict:
 |---|---|
 | CPU | average under 25%: mostly idle; under 60%: partly utilized; else well utilized. Coloured from red (little of it utilized) through yellow to green (nearly all) |
 | Memory | peak under 25%: far less than allocated; under 70%: less than allocated; up to 95%: fits well; above: near its limit. Coloured from red (25% or less) through yellow to green (90% or more) |
-| GPU | where Slurm measures GPUs (below): a second graph, *GPU utilization*: how busy its GPUs are and their memory in use, as shares of the GPUs it was given. Below it, GPU use on average and now, with the same verdict as CPU, and GPU memory in use and peak. Slurm does not report how much memory a GPU has: set it per GPU type in `sjp.toml`, `[viz] gpu_memory = { a100 = 80 }` (GB, the type as in the node's `Gres`); for types not set, GPU memory is shown in GB on a scale of its own |
+| GPU | where Slurm measures GPUs (below): a second graph, *GPU utilization*: how busy its GPUs are and their memory in use, as shares of the GPUs it was given. Below it, GPU use on average and now, with the same verdict as CPU, and GPU memory in use and peak. Slurm does not report how much memory a GPU has; sjp-viz works it out from the GPU type in the node's `Gres` (`gpu:a10:2`, as `AutoDetect` names it): a size in the name (`a100_80gb`), else the model, for most models made in one size. With no type (`Gres=gpu:2`), or a model it does not know, GPU memory is shown in GB on a scale of its own; set the size in `sjp.toml`, `[viz] gpu_memory = { a100 = 80 }` |
 
 The top panel's CPU and memory bars show the same for all running jobs together: of what
 is allocated, the part utilized is green and the part unused red; the row *Utilization*
 gives the numbers. The panel always counts the whole cluster, whatever is shown or picked.
-On a cluster with GPUs it has a GPUs row too: GPUs allocated.
+On a cluster with GPUs it has a GPUs row too: GPUs allocated and, where Slurm measures them,
+how busy. Its first row names the cluster (`ClusterName`).
 
 sjp-viz reads all running jobs with one `sstat` call every `--usage-interval` seconds (60;
 0: off). It keeps every sample of a job while the job runs, in `--usage-file`

@@ -100,7 +100,7 @@ For sjp-viz ([[Visualizer]]).
 
 | setting | default | |
 |---|---|---|
-| `gpu_memory` | `{}` | GB of memory per GPU, by the GPU type in a node's `Gres` (`gpu:a100:4` → `a100 = 80`). sjp-viz shows a job's GPU memory as a share of it; Slurm does not report it. Types not listed: GPU memory in GB only |
+| `gpu_memory` | `{}` | GB of memory per GPU, by the GPU type in a node's `Gres` (`gpu:a100:4` → `a100 = 80`), for sjp-viz to show a job's GPU memory as a share of it. Only for types it does not know already: most models made in one size, and names with a size (`a100_80gb`). Unknown types: GPU memory in GB only |
 
 ## Command line
 
