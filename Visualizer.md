@@ -24,6 +24,12 @@ waiting for one node (sjp's pins, or `--nodelist`) are drawn at that node: in 2D
 right of its card, in 3D as tiles in front of it (the top 10 per node). A job's details (click
 it) include its reservation and sjp's `AdminComment` marks ([[Logs and AdminComment]]).
 
+A running job is drawn with the CPUs and memory it was allocated on each node
+(`scontrol show jobs -d`), as no other job can use them. That can be more than it asked
+for: Slurm allocates whole cores, so with `CR_CPU` or `CR_CPU_Memory` on nodes whose CPUs
+are threads, two per core, a 1-CPU job is allocated 2. Its details then say *allocated as
+whole cores* and what it asked for, and its CPU use is a share of what it was allocated.
+
 ## Job utilization
 
 <img src="images/job-details.png" width="290" alt="A running job's details with its utilization graph">
